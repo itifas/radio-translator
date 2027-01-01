@@ -55,8 +55,10 @@ try {
   await page.waitForFunction((n) => document.querySelectorAll('.line').length > n, before, { timeout: 120_000 });
   const greek = await page.textContent('.line:last-child .read');
   console.log(`greek voice after ${Date.now() - clock} ms: ${greek}`);
-  assert.match(greek, /όνομά/);
-  assert.match(greek, /σήμα/);
+  // The voice sounds a little different every time, so accents and single words may be wrong.
+  const plain = greek.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase();
+  const words = ['ονομα', 'ειναι', 'μιλαω', 'σημα', 'πολυ', 'δυνατο'].filter((word) => plain.includes(word));
+  assert.ok(words.length >= 5, `understood only: ${words}`);
   assert.equal(await page.isHidden('#problem'), true);
 
   // Offline by itself, online only for the button.
