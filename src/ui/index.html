@@ -21,13 +21,20 @@
           <select id="radio-kind"><option value="fm" data-t="fm"></option><option value="hf" data-t="hf"></option></select></label>
       </div>
       <p class="note" data-t="rules"></p>
-      <button id="go" class="primary" type="submit"></button>
+      <div class="buttons">
+        <button id="go" class="primary" type="submit"></button>
+        <button id="back" type="button" data-t="back"></button>
+      </div>
       <p id="once" class="note" data-t="once"></p>
       <div id="download" hidden>
         <progress id="bar" max="1" value="0"></progress>
         <p id="amount" class="note" role="status"></p>
       </div>
       <p id="setup-error" class="problem" role="alert" hidden></p>
+      <section class="updates" id="updates">
+        <div><p id="version"></p><p id="update-text" class="note" role="status" data-t="offline"></p></div>
+        <button id="update" type="button" data-t="findUpdate"></button>
+      </section>
     </form>
   </main>
 

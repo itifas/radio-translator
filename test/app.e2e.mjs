@@ -47,7 +47,29 @@ try {
   assert.match(live, /country/);
   await page.check('[name=view][value=advanced]');
   await page.screenshot({ path: path.join(shots, '2-advanced.png') });
+
+  // The Greek model. The voice is German, so the words mean nothing, but they must be written in Greek.
+  await page.selectOption('#from', 'el');
+  const before = await page.locator('.line').count();
+  clock = Date.now();
+  await page.setInputFiles('#file', path.join(sounds, 'de.wav'));
+  await page.waitForFunction((n) => document.querySelectorAll('.line').length > n, before, { timeout: 120_000 });
+  const greek = await page.textContent('.line:last-child .read');
+  console.log(`greek model after ${Date.now() - clock} ms: ${greek}`);
+  assert.match(greek, /\p{Script=Greek}{3}/u);
   assert.equal(await page.isHidden('#problem'), true);
+
+  // Offline by itself, online only for the button.
+  const reach = () => app.evaluate(({ net }) => net.fetch('https://github.com/').then(() => 'online', () => 'offline'));
+  assert.equal(await reach(), 'offline');
+  await page.click('#settings');
+  await page.screenshot({ path: path.join(shots, '3-settings.png') });
+  await page.click('#update');
+  await page.waitForFunction(() => !document.querySelector('#update').disabled, null, { timeout: 60_000 });
+  console.log(`update: ${await page.textContent('#update-text')}`);
+  assert.equal(await reach(), 'offline');
+  await page.click('#back');
+  await page.waitForSelector('#app:not([hidden])');
   assert.deepEqual(errors, []);
   console.log('ok');
 } finally { await app.close(); }

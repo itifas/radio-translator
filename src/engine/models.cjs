@@ -22,10 +22,12 @@ class Models {
   constructor(root, { fetch = globalThis.fetch, list = catalog } = {}) {
     Object.assign(this, { root, fetch, list });
     this.speechFolder = path.join(root, 'speech');
+    this.greekFolder = path.join(root, 'greek');
   }
 
   pairFile(pair, part) { return path.join(this.root, 'translate', `${pair}.${part}`); }
   hasSpeech() { return fs.existsSync(this.speechFolder); }
+  hasGreek() { return fs.existsSync(this.greekFolder); }
   hasPair(pair) { return Object.keys(this.list.pairs[pair] ?? {}).every((part) => fs.existsSync(this.pairFile(pair, part))); }
 
   readPair(pair) {
@@ -45,8 +47,9 @@ class Models {
   missing(target) {
     const pairs = this.pairsFor(target).filter((pair) => !this.hasPair(pair));
     const bytes = pairs.flatMap((pair) => Object.values(this.list.pairs[pair])).reduce((sum, f) => sum + f.download, 0);
-    const speech = !this.hasSpeech();
-    return { pairs, speech, bytes: bytes + (speech ? this.list.speech.download : 0) };
+    // Two speech models: one is fast and knows 25 languages, the other is for Greek, where the first is weak.
+    const speech = ['speech', 'greek'].filter((kind) => this.list[kind] && !fs.existsSync(path.join(this.root, kind)));
+    return { pairs, speech, bytes: speech.reduce((sum, kind) => sum + this.list[kind].download, bytes) };
   }
 
   /** @param progress ({ done, total }) in bytes; `unpacking: true` near the end */
@@ -64,7 +67,7 @@ class Models {
         add(job.file.download);
       }
     }));
-    if (speech) await this.#speech(add, () => progress({ done: total, total, unpacking: true }), signal);
+    for (const kind of speech) await this.#speech(kind, add, () => progress({ done: Math.min(done, total), total, unpacking: true }), signal);
   }
 
   async #smallFile(file, to, signal) {
@@ -84,10 +87,10 @@ class Models {
     }
   }
 
-  /** The large file continues where it stopped, also after the app was closed. */
-  async #speech(add, unpacking, signal) {
-    const { url, download, sha256: expected, folder, files } = this.list.speech;
-    const part = path.join(this.root, 'speech.part');
+  /** A large file continues where it stopped, also after the app was closed. */
+  async #speech(kind, add, unpacking, signal) {
+    const { url, download, sha256: expected, folder, files } = this.list[kind];
+    const part = path.join(this.root, `${kind}.part`);
     let have = fs.existsSync(part) ? fs.statSync(part).size : 0;
     if (have > download) { fs.rmSync(part); have = 0; }
     add(have);
@@ -111,13 +114,13 @@ class Models {
 
     unpacking();
     if (await hashFile(part) !== expected) { fs.rmSync(part); throw new Error('downloaded file is damaged'); }
-    const fresh = path.join(this.root, 'speech.new');
+    const fresh = path.join(this.root, `${kind}.new`);
     await fs.promises.rm(fresh, { recursive: true, force: true });
     await fs.promises.mkdir(fresh);
     // Windows 10 and later include tar, and it reads bzip2.
     const tar = process.platform === 'win32' ? path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
     await promisify(execFile)(tar, ['-xjf', part, '-C', fresh, ...files.map((f) => `${folder}/${f}`)], { windowsHide: true });
-    await fs.promises.rename(path.join(fresh, folder), this.speechFolder);
+    await fs.promises.rename(path.join(fresh, folder), path.join(this.root, kind));
     await fs.promises.rm(fresh, { recursive: true, force: true });
     await fs.promises.rm(part);
   }

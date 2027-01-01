@@ -43,6 +43,13 @@ const catalog = {
     sha256: '45894326b0394a80b928be7f80dad937e94275acd0ebbd8de356c95f4d539f9d',
     files: ['encoder.int8.onnx', 'encoder.int8.weights', 'decoder.int8.onnx', 'joiner.int8.onnx', 'tokens.txt'],
   },
+  greek: {
+    url: 'https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2',
+    folder: 'sherpa-onnx-whisper-turbo',
+    download: 563790207,
+    sha256: 'b11acbbcd660b44a8e0df33724feb5aaa709cf65668f2823d59f656312544f22',
+    files: ['turbo-encoder.int8.onnx', 'turbo-decoder.int8.onnx', 'turbo-tokens.txt'],
+  },
   pairs: Object.fromEntries(Object.entries(pairs).sort()),
 };
 await writeFile(new URL('../src/engine/catalog.json', import.meta.url), `${JSON.stringify(catalog, null, 1)}\n`);

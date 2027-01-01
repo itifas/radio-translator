@@ -24,7 +24,12 @@ const en = {
   filter: 'Voice filter', filterHelp: 'Removes hum and hiss outside the voice.',
   spoken: 'Spoken language', auto: 'Recognise it for me', frequency: 'Frequency (MHz)', frequencyHelp: 'Written next to each new line.',
   openFile: 'Translate a recording', save: 'Save log', clear: 'Clear lines', saved: 'Log saved',
-  settings: 'Change language or radio', level: 'Sound level, last 20 seconds',
+  settings: 'Settings', settingsText: 'Change your language or your radio.', back: 'Cancel', keep: 'Save',
+  version: (v) => `Version ${v}`, offline: 'The app is offline. It connects only to look for updates or to download a language.',
+  findUpdate: 'Check for updates', finding: 'Looking for a newer version', newest: 'You have the newest version. The app is offline again.',
+  found: (v, size) => `Version ${v} is ready to install, ${size}. Your settings and languages stay.`, installUpdate: 'Update now',
+  installing: 'Starting the installer. The app will close and open again.',
+  updateFailed: 'Could not reach GitHub, or the download stopped. Check your internet connection and try again.', level: 'Sound level, last 20 seconds',
 };
 const el = {
   simple: 'Απλό', advanced: 'Προχωρημένο', view: 'Προβολή',
@@ -52,6 +57,11 @@ const el = {
   filter: 'Φίλτρο φωνής', filterHelp: 'Κόβει βουητό και σφύριγμα έξω από τη φωνή.',
   spoken: 'Γλώσσα που μιλάνε', auto: 'Να τη βρίσκει μόνο του', frequency: 'Συχνότητα (MHz)', frequencyHelp: 'Γράφεται δίπλα σε κάθε νέα γραμμή.',
   openFile: 'Μετάφραση ηχογράφησης', save: 'Αποθήκευση log', clear: 'Καθάρισε τις γραμμές', saved: 'Το log αποθηκεύτηκε',
-  settings: 'Άλλαξε γλώσσα ή ράδιο', level: 'Στάθμη ήχου, τελευταία 20 δευτερόλεπτα',
+  settings: 'Ρυθμίσεις', settingsText: 'Άλλαξε τη γλώσσα ή το ράδιό σου.', back: 'Άκυρο', keep: 'Αποθήκευση',
+  version: (v) => `Έκδοση ${v}`, offline: 'Η εφαρμογή είναι offline. Συνδέεται μόνο για έλεγχο updates ή για να κατεβάσει γλώσσα.',
+  findUpdate: 'Έλεγχος για updates', finding: 'Ψάχνει για νεότερη έκδοση', newest: 'Έχεις τη νεότερη έκδοση. Η εφαρμογή είναι ξανά offline.',
+  found: (v, size) => `Η έκδοση ${v} είναι έτοιμη για εγκατάσταση, ${size}. Οι ρυθμίσεις και οι γλώσσες σου μένουν.`, installUpdate: 'Εγκατάσταση τώρα',
+  installing: 'Ξεκινά η εγκατάσταση. Η εφαρμογή θα κλείσει και θα ανοίξει ξανά.',
+  updateFailed: 'Δεν έγινε σύνδεση με το GitHub ή η λήψη σταμάτησε. Έλεγξε το internet και δοκίμασε ξανά.', level: 'Στάθμη ήχου, τελευταία 20 δευτερόλεπτα',
 };
 export const TEXTS = { en, el };

@@ -1,9 +1,11 @@
 'use strict';
 const { app, BrowserWindow, dialog, ipcMain, net, powerSaveBlocker, protocol, session, shell, utilityProcess } = require('electron');
+const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { Models } = require('./engine/models.cjs');
+const { findUpdate, downloadUpdate } = require('./updates.cjs');
 
 const ORIGIN = 'app://radio';
 const UI = path.join(__dirname, 'ui');
@@ -16,6 +18,21 @@ if (!app.requestSingleInstanceLock()) app.quit();
 let window, models, engine, installing;
 const waiting = new Map();
 let serial = 0, blocker;
+
+// The app is offline. Only the two jobs the user starts, the first download and an update, open the connection while they run.
+let online = 0;
+const LOCAL = /^(app|file|devtools|data|blob|chrome-extension):/;
+function stayOffline(one) {
+  one.webRequest.onBeforeRequest((request, answer) => answer({ cancel: !LOCAL.test(request.url) && !(online && request.webContentsId === undefined) }));
+}
+async function goOnline(job) {
+  online++;
+  try { return await job((url, options) => net.fetch(url, options)); } finally {
+    online--;
+    if (!online) await session.defaultSession.closeAllConnections();
+  }
+}
+let update;
 
 function askEngine(job, input) {
   if (!engine) {
@@ -45,7 +62,7 @@ const handlers = {
   start: () => askEngine('start'),
   hear: (samples, { to, from }) => askEngine('hear', { samples, options: { to, from } }),
   async install(to) {
-    installing ??= models.install(to, (p) => window?.webContents.send('progress', p)).finally(() => { installing = undefined; });
+    installing ??= goOnline(() => models.install(to, (p) => window?.webContents.send('progress', p))).finally(() => { installing = undefined; });
     await installing;
   },
   async save(text, name) {
@@ -59,6 +76,20 @@ const handlers = {
     blocker = on ? powerSaveBlocker.start('prevent-app-suspension') : undefined;
   },
   openPage: () => shell.openExternal(PAGE),
+  async findUpdate() {
+    update = await goOnline((fetch) => findUpdate(fetch, app.getVersion()));
+    return update && { version: update.version, size: update.size };
+  },
+  async installUpdate() {
+    if (!update) throw new Error('no update');
+    if (process.platform !== 'win32') return shell.openExternal(`${PAGE}/releases`);
+    const file = await goOnline((fetch) => downloadUpdate(fetch, update, path.join(app.getPath('temp'), 'radio-translator-update'), (p) => window?.webContents.send('progress', p)));
+    // The installer replaces this version and opens the new one. Settings and language files stay.
+    const installer = spawn(file, ['--updated', '--force-run'], { detached: true, stdio: 'ignore' });
+    await new Promise((resolve, reject) => { installer.once('spawn', resolve); installer.once('error', reject); });
+    installer.unref();
+    app.quit();
+  },
 };
 const checks = {
   missing: (to) => LANGUAGE.test(to),
@@ -81,6 +112,7 @@ app.whenReady().then(() => {
   });
 
   const ours = (url) => String(url).startsWith(`${ORIGIN}/`) || url === ORIGIN;
+  stayOffline(session.defaultSession);
   session.defaultSession.setSpellCheckerLanguages([]); // it would download dictionaries
   session.defaultSession.setSpellCheckerEnabled(false);
   session.defaultSession.setPermissionRequestHandler((contents, permission, answer, details) =>

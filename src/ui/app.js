@@ -34,7 +34,7 @@ const name = (code) => { const n = names.of(code); return n[0].toLocaleUpperCase
 function fill(select, options, value) {
   select.replaceChildren(...options.map(([v, label]) => new Option(label, v, false, v === value)));
 }
-const showHeader = () => { $('settings').textContent = [settings.radio, settings.to && name(settings.to)].filter(Boolean).join(', '); $('settings').title = t.settings; };
+const showHeader = () => { $('settings').textContent = `${t.settings}: ${[settings.radio, settings.to && name(settings.to)].filter(Boolean).join(', ')}`; };
 const megabytes = (bytes) => bytes >= 1e9
   ? `${(bytes / 1e9).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 })} GB`
   : `${Math.round(bytes / 1e6)} MB`;
@@ -48,12 +48,20 @@ async function showSetup() {
   if (settings.radio && !RADIOS.some((r) => r.name === settings.radio)) { $('radio-name').value = settings.radio; $('radio-kind').value = settings.kind; }
   setTexts(to);
   await updateSetup();
+  $('updates').hidden = !known();
+  resetUpdate();
 }
+/** Set up before: the same page is then the settings. */
+const known = () => Boolean(settings.to && settings.radio);
 async function updateSetup() {
+  document.querySelector('.setup h1').textContent = known() ? t.settings : t.setupTitle;
+  document.querySelector('.setup .lead').textContent = known() ? t.settingsText : t.setupText;
+  document.querySelector('.setup [data-t=rules]').hidden = known();
+  $('back').hidden = !known() || Boolean(await api.missing(settings.to));
   $('own').hidden = $('radio').value !== 'own';
   $('radio-name').required = !$('own').hidden;
   const bytes = await api.missing($('to').value);
-  $('go').textContent = bytes ? t.download(megabytes(bytes)) : t.ready;
+  $('go').textContent = bytes ? t.download(megabytes(bytes)) : known() ? t.keep : t.ready;
   $('once').hidden = !bytes;
 }
 $('to').onchange = () => { setTexts($('to').value); updateSetup(); };
@@ -80,6 +88,38 @@ $('setup-form').onsubmit = async (event) => {
     $('setup-error').hidden = false;
     await updateSetup();
   } finally {
+    controls.forEach((c) => { c.disabled = false; });
+    $('download').hidden = true;
+  }
+};
+$('back').onclick = showApp;
+
+// ---- Updates: the only other time the app goes online ----
+const version = await api.version();
+let found;
+function sayUpdate(text, button) {
+  $('update-text').textContent = text;
+  if (button) $('update').textContent = button;
+}
+function resetUpdate() {
+  found = undefined;
+  $('version').textContent = t.version(version);
+  sayUpdate(t.offline, t.findUpdate);
+}
+$('update').onclick = async () => {
+  const controls = [...$('setup-form').querySelectorAll('button, select, input')];
+  controls.forEach((c) => { c.disabled = true; });
+  try {
+    if (!found) {
+      sayUpdate(t.finding);
+      found = await api.findUpdate();
+      sayUpdate(found ? t.found(found.version, megabytes(found.size)) : t.newest, found ? t.installUpdate : t.findUpdate);
+    } else {
+      $('download').hidden = false;
+      await api.installUpdate();
+      sayUpdate(t.installing);
+    }
+  } catch { sayUpdate(t.updateFailed); } finally {
     controls.forEach((c) => { c.disabled = false; });
     $('download').hidden = true;
   }
