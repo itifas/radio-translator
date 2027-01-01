@@ -59,7 +59,7 @@ Automatic text has mistakes, and a translation can even say the opposite of what
 
 ## What we know so far
 
-Tested with computer-made voices and added noise, not yet with a real radio. Russian, Ukrainian and English were understood well in moderate noise. Greek speech had many mistakes. An ordinary laptop processor is enough: no graphics card is needed.
+Tested with computer-made voices and added noise, not yet with a real radio. Russian, Ukrainian and English were understood well in moderate noise. Greek speech had many mistakes. It kept up easily on a 4-core processor, without a graphics card. Morse was read correctly from 8 to 35 words per minute, also from generated sound.
 
 ## Planned
 
