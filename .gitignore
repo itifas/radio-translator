@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+# Never commit recordings of other people
+*.wav
+*.mp3
+*.m4a
