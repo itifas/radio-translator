@@ -7,6 +7,7 @@ Versions that start with 0 are early ones. Version 1.0 comes after tests with re
 ## 0.3.0, 2027-01-01
 
 - The app itself now speaks 24 languages. Its buttons and messages follow the language you choose to read in.
+- Much better and faster spoken Greek, with a new second speech model. If you had version 0.2, the app downloads it once, about 520 MB, and removes the old one.
 - Long radio names and long words fit, also in a small window or enlarged to 200%.
 - The guides show the app in their own language.
 

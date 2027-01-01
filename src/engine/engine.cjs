@@ -3,6 +3,7 @@
 const os = require('node:os');
 const path = require('node:path');
 const { findLanguage, readSpeech, tidy } = require('./text.cjs');
+const { greekConfig, withRoom } = require('./greek.cjs');
 const { Translator } = require('./translator.cjs');
 
 const RATE = 16000;
@@ -28,16 +29,11 @@ class Engine {
         numThreads,
       },
     });
-    // Loaded at the first Greek words, because it needs about 1 GB of memory.
+    // Loaded at the first Greek words, because it needs about 1.5 GB of memory.
     this.#greek = () => {
-      const part = (name) => path.join(this.models.greekFolder, name);
       const recognizer = new OfflineRecognizer({
         featConfig: { sampleRate: RATE, featureDim: 80 },
-        modelConfig: {
-          whisper: { encoder: part('turbo-encoder.int8.onnx'), decoder: part('turbo-decoder.int8.onnx'), language: '', task: 'transcribe', tailPaddings: -1 },
-          tokens: part('turbo-tokens.txt'),
-          numThreads,
-        },
+        modelConfig: { ...greekConfig(this.models.greekFolder), numThreads },
       });
       this.#greek = () => recognizer;
       return recognizer;
@@ -45,9 +41,8 @@ class Engine {
     await this.translator.start();
   }
 
-  #read(recognizer, samples, options = {}) {
+  #read(recognizer, samples) {
     const stream = recognizer.createStream();
-    for (const [name, value] of Object.entries(options)) stream.setOption(name, value);
     stream.acceptWaveform({ sampleRate: RATE, samples });
     recognizer.decode(stream);
     return recognizer.getResult(stream);
@@ -55,14 +50,13 @@ class Engine {
 
   /**
    * The first model is weak in Greek and may write it as poor English. So when it reads Greek, or is not sure,
-   * the second model listens too. It is not used alone: it is slower and invents words in plain noise.
+   * the second model listens too. It finds the language by itself, and only Greek is taken from it.
    */
   #hearGreek(samples, heard, from) {
     if (!this.models.hasGreek()) return null;
     const known = from === 'el' || (!from && findLanguage(heard.text, 'en') === 'el');
     if (!known && (from || !heard.unsure)) return null;
-    const result = this.#read(this.#greek(), samples, { max_tokens_per_second: '20', ...(known && { language: 'el' }) });
-    const greek = readSpeech(result);
+    const greek = readSpeech(this.#read(this.#greek(), withRoom(samples)));
     return greek && findLanguage(greek.text, 'en') === 'el' ? { ...greek, unsure: heard.score < UNSURE_GREEK } : null;
   }
 

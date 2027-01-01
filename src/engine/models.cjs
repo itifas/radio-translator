@@ -10,6 +10,10 @@ const { promisify } = require('node:util');
 const { gunzipSync } = require('node:zlib');
 
 const catalog = require('./catalog.json');
+const { prepareGreek } = require('./greek.cjs');
+
+const FOLDERS = { speech: 'speech', greek: 'greek-2' };
+const OLD = ['greek', 'greek.part']; // the Greek model of version 0.2
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
 async function hashFile(file) {
@@ -21,8 +25,8 @@ async function hashFile(file) {
 class Models {
   constructor(root, { fetch = globalThis.fetch, list = catalog } = {}) {
     Object.assign(this, { root, fetch, list });
-    this.speechFolder = path.join(root, 'speech');
-    this.greekFolder = path.join(root, 'greek');
+    this.speechFolder = path.join(root, FOLDERS.speech);
+    this.greekFolder = path.join(root, FOLDERS.greek);
   }
 
   pairFile(pair, part) { return path.join(this.root, 'translate', `${pair}.${part}`); }
@@ -48,7 +52,7 @@ class Models {
     const pairs = this.pairsFor(target).filter((pair) => !this.hasPair(pair));
     const bytes = pairs.flatMap((pair) => Object.values(this.list.pairs[pair])).reduce((sum, f) => sum + f.download, 0);
     // Two speech models: one is fast and knows 25 languages, the other is for Greek, where the first is weak.
-    const speech = ['speech', 'greek'].filter((kind) => this.list[kind] && !fs.existsSync(path.join(this.root, kind)));
+    const speech = Object.keys(FOLDERS).filter((kind) => this.list[kind] && !fs.existsSync(path.join(this.root, FOLDERS[kind])));
     return { pairs, speech, bytes: speech.reduce((sum, kind) => sum + this.list[kind].download, bytes) };
   }
 
@@ -68,6 +72,7 @@ class Models {
       }
     }));
     for (const kind of speech) await this.#speech(kind, add, () => progress({ done: Math.min(done, total), total, unpacking: true }), signal);
+    await Promise.all(OLD.map((name) => fs.promises.rm(path.join(this.root, name), { recursive: true, force: true }).catch(() => {})));
   }
 
   async #smallFile(file, to, signal) {
@@ -90,7 +95,7 @@ class Models {
   /** A large file continues where it stopped, also after the app was closed. */
   async #speech(kind, add, unpacking, signal) {
     const { url, download, sha256: expected, folder, files } = this.list[kind];
-    const part = path.join(this.root, `${kind}.part`);
+    const part = path.join(this.root, `${FOLDERS[kind]}.part`);
     let have = fs.existsSync(part) ? fs.statSync(part).size : 0;
     if (have > download) { fs.rmSync(part); have = 0; }
     add(have);
@@ -114,13 +119,14 @@ class Models {
 
     unpacking();
     if (await hashFile(part) !== expected) { fs.rmSync(part); throw new Error('downloaded file is damaged'); }
-    const fresh = path.join(this.root, `${kind}.new`);
+    const fresh = path.join(this.root, `${FOLDERS[kind]}.new`);
     await fs.promises.rm(fresh, { recursive: true, force: true });
     await fs.promises.mkdir(fresh);
     // Windows 10 and later include tar, and it reads bzip2.
     const tar = process.platform === 'win32' ? path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
     await promisify(execFile)(tar, ['-xjf', part, '-C', fresh, ...files.map((f) => `${folder}/${f}`)], { windowsHide: true });
-    await fs.promises.rename(path.join(fresh, folder), path.join(this.root, kind));
+    if (kind === 'greek') await prepareGreek(path.join(fresh, folder));
+    await fs.promises.rename(path.join(fresh, folder), path.join(this.root, FOLDERS[kind]));
     await fs.promises.rm(fresh, { recursive: true, force: true });
     await fs.promises.rm(part);
   }

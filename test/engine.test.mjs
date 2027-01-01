@@ -12,6 +12,7 @@ import { gzipSync } from 'node:zlib';
 const require = createRequire(import.meta.url);
 const { findLanguage, readSpeech, tidy, SPOKEN } = require('../src/engine/text.cjs');
 const { Models } = require('../src/engine/models.cjs');
+const { openingFor, sizeFor, withRoom } = require('../src/engine/greek.cjs');
 const catalog = require('../src/engine/catalog.json');
 
 test('the language is read from the text', () => {
@@ -42,7 +43,34 @@ test('the catalogue is pinned and covers every spoken language but Maltese', () 
       for (const f of Object.values(parts)) assert.ok(/^https:\/\/storage\.googleapis\.com\//.test(f.url) && /^[0-9a-f]{64}$/.test(f.sha256));
     }
   }
-  assert.match(catalog.speech.sha256, /^[0-9a-f]{64}$/);
+  for (const kind of ['speech', 'greek']) assert.match(catalog[kind].sha256, /^[0-9a-f]{64}$/);
+});
+
+test('the Greek model opens with its own tokens, and words keep their numbers', () => {
+  const names = ['<unk>', '<|endoftext|>', '<|startoftranscript|>', '<|pnc|>', '<|startofcontext|>', '<|unklang|>', '<|el|>', '<|verbatim|>', '<|itn|>', '▁', '▁73'];
+  const lines = openingFor(names.map((name, i) => `${name} ${i}`).join('\n')).trimEnd().split('\n');
+  const number = Object.fromEntries(lines.map((line) => line.split(' ')));
+  // The nine places that sherpa-onnx 2.0.4 fills, in its order.
+  const places = ['<|startofcontext|>', '<|startoftranscript|>', '<|emo:undefined|>', '<|el|>', '<|el|>', '<|pnc|>', '<|itn|>', '<|notimestamp|>', '<|nodiarize|>'];
+  assert.deepEqual(places.map((name) => names[number[name]]), ['▁', '▁', '▁', '<|startofcontext|>', '<|startofcontext|>', '<|startoftranscript|>', '<|pnc|>', '<|verbatim|>', '<|unklang|>']);
+  assert.ok(lines.indexOf('▁ 9') < lines.indexOf('<|startofcontext|> 9'), 'the library shows the first name of a number');
+  assert.equal(number['▁73'], '10');
+  assert.throws(() => openingFor('<unk> 0'), /has no/);
+});
+test('the size in the Greek model is replaced in place, once', () => {
+  const name = '\x12\x1bConcatn_layer_cross_k_dim_3';
+  const { at, size } = sizeFor(Buffer.from(`before${name}after`, 'latin1'));
+  assert.equal(at, 6);
+  assert.equal(size.length, name.length);
+  assert.deepEqual([...size.subarray(0, 5)], [0x08, 0x80, 0x04, 0x1a, name.length - 5]);
+  assert.throws(() => sizeFor(Buffer.from('another file')), /expected/);
+  assert.throws(() => sizeFor(Buffer.from(name + name, 'latin1')), /expected/);
+});
+test('Greek gets silence at the end, so that fast speech is not cut', () => {
+  assert.equal(withRoom(new Float32Array(16000).fill(1)).length, 96000);
+  const long = withRoom(new Float32Array(160000).fill(1));
+  assert.equal(long.length, 320000);
+  assert.ok(long[159999] === 1 && long[160000] === 0);
 });
 
 // A tiny copy of the real downloads, served from this computer.
@@ -99,6 +127,13 @@ test('a broken connection continues where it stopped', () => shop(async ({ model
   assert.equal(speech.length, 2);
   assert.equal(speech[1][1], 'bytes=200-');
   assert.ok(models.hasSpeech());
+}));
+test('the Greek model of an older version is removed after the new download', () => shop(async ({ models, root }) => {
+  mkdirSync(path.join(root, 'models/greek'), { recursive: true });
+  writeFileSync(path.join(root, 'models/greek.part'), 'half');
+  assert.equal(models.hasGreek(), false);
+  await models.install('el');
+  assert.ok(!existsSync(path.join(root, 'models/greek')) && !existsSync(path.join(root, 'models/greek.part')));
 }));
 test('a damaged file is never used', () => shop(async ({ models, state }) => {
   state.damage = true;

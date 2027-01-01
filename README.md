@@ -60,7 +60,7 @@ This page and a short guide are also available in all 24 languages, from the lis
 
 - It has not been tested with a real radio yet. So far: a phone speaker next to a laptop microphone, recorded and computer-made voices, and added noise.
 - English and Russian were understood well in those tests, Ukrainian well in moderate noise. The other languages had little or no testing.
-- Greek uses a second, slower model. It is much better than the first one, but still makes mistakes, and a line can take several seconds to appear.
+- Greek uses a second model and needs a little more time. In recordings of people who read sentences aloud, about 1 word in 13 was wrong, and about 1 in 4 with a weak signal. Names are the hardest.
 - Morse was read correctly from 8 to 35 words per minute. Very weak or uneven keying may not be.
 - A translation can even say the opposite of what was said. The original words are always shown too.
 
@@ -93,7 +93,7 @@ Everyone can help, and you do not need to write code:
 
 ## Built with
 
-- Speech: [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) by NVIDIA (CC BY 4.0), and [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) by OpenAI (MIT) for Greek, both through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache 2.0)
+- Speech: [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) by NVIDIA (CC BY 4.0), and [Cohere Transcribe 2.0 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) by Cohere Labs (Apache 2.0) for Greek, both through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache 2.0)
 - Translation: [Firefox Translations models](https://github.com/mozilla/firefox-translations-models) and [Bergamot](https://github.com/browsermt/bergamot-translator) (MPL 2.0)
 
 ## Licence
