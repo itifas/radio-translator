@@ -47,7 +47,9 @@ class Translator {
   /** @param readPair (pair) => { model, vocab, shortlist } as Buffers */
   constructor(readPair) { this.readPair = readPair; }
 
+  /** Also starts again after a failure, with nothing loaded. */
   async start() {
+    this.#models.clear();
     this.#module = await loadModule();
     this.#service = new this.#module.BlockingService({ cacheSize: 0 });
   }

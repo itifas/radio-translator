@@ -8,6 +8,9 @@ const { Translator } = require('./translator.cjs');
 
 const RATE = 16000;
 const UNSURE_GREEK = -0.25; // the first model's score: Greek scores lower than other languages even when it is clear
+// Weak Russian, Bulgarian or Ukrainian can fool the second model. Greek that the first one wrote in their letters scored lower still.
+const UNSURE_CYRILLIC = -0.6;
+const CYRILLIC = ['bg', 'ru', 'uk'];
 
 class Engine {
   #recognizer; #greek; #last = 'en';
@@ -54,14 +57,15 @@ class Engine {
    */
   #hearGreek(samples, heard, from) {
     if (!this.models.hasGreek()) return null;
-    const known = from === 'el' || (!from && findLanguage(heard.text, 'en') === 'el');
-    if (!known && (from || !heard.unsure)) return null;
+    const first = from || findLanguage(heard.text, 'en');
+    const maybe = !from && heard.unsure && (!CYRILLIC.includes(first) || heard.score < UNSURE_CYRILLIC);
+    if (first !== 'el' && !maybe) return null;
     const greek = readSpeech(this.#read(this.#greek(), withRoom(samples)));
     return greek && findLanguage(greek.text, 'en') === 'el' ? { ...greek, unsure: heard.score < UNSURE_GREEK } : null;
   }
 
-  /** @returns {{text, from, translation, unsure, problem?}|null} null = nothing was said */
-  hear(samples, { to, from = '' }) {
+  /** @returns {Promise<{text, from, translation, unsure, problem?}|null>} null = nothing was said */
+  async hear(samples, { to, from = '' }) {
     let heard = readSpeech(this.#read(this.#recognizer, samples));
     if (!heard) return null;
     heard = this.#hearGreek(samples, heard, from) ?? heard;
@@ -71,8 +75,14 @@ class Engine {
     const line = { text: heard.text, unsure: heard.unsure, from: language, translation: '' };
     if (language === to) return line;
     if (!this.models.canTranslate(language, to)) return { ...line, problem: 'no-translation' };
+    const translate = () => tidy(this.translator.translate(heard.text, language, to), heard.text);
     try {
-      line.translation = tidy(this.translator.translate(heard.text, language, to), heard.text);
+      try {
+        line.translation = translate();
+      } catch {
+        await this.translator.start(); // many languages in a row can fill its memory: begin again with an empty one
+        line.translation = translate();
+      }
     } catch {
       line.problem = 'translation-failed'; // keep what was heard
     }
