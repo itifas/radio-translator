@@ -1,0 +1,55 @@
+{
+  "name": "radio-translator",
+  "productName": "Radio Translator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Put your radio next to your computer and read it in your own language.",
+  "author": "Iakovos Tifas",
+  "license": "MIT",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs",
+    "catalog": "node scripts/update-catalog.mjs",
+    "dist": "electron-builder --win --publish never"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@browsermt/bergamot-translator": "0.4.9",
+    "sherpa-onnx-node": "2.0.4",
+    "tinyld": "1.3.4"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.63.0"
+  },
+  "build": {
+    "appId": "com.iakovostifas.radio-translator",
+    "files": [
+      "src/**/*",
+      "LICENSE",
+      "!node_modules/tinyld/{banner.png,logo.png,index.html,playground,tests-integration}"
+    ],
+    "asarUnpack": [
+      "node_modules/sherpa-onnx-*/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Radio-Translator-Setup-${version}.${ext}"
+    }
+  }
+}

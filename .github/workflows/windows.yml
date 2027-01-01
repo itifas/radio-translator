@@ -1,0 +1,63 @@
+# Builds the Windows installer, installs it, and uses the app like a new user.
+# A tag such as v0.1.0 also publishes the installer on the Releases page.
+name: Windows app
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - name: Install it and use it
+        shell: bash
+        run: |
+          set -euo pipefail
+          setup=$(ls dist/Radio-Translator-Setup-*.exe)
+          MSYS_NO_PATHCONV=1 "$setup" /S
+          exe="$LOCALAPPDATA/Programs/radio-translator/Radio Translator.exe"
+          for i in $(seq 60); do [ -f "$exe" ] && break; sleep 2; done
+          [ -f "$exe" ]
+          # Short public test sentences that come with the speech model.
+          curl -sSfL "$(node -p "require('./src/engine/catalog.json').speech.url")" -o speech.tar.bz2
+          mkdir sounds
+          /c/Windows/System32/tar.exe -xjf speech.tar.bz2 -C sounds --strip-components 2 '*/test_wavs/*.wav'
+          TEST_SOUNDS="$(cygpath -m "$PWD/sounds")" TEST_SHOTS="$(cygpath -m "$PWD/shots")" node test/app.e2e.mjs "$(cygpath -m "$exe")"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: dist/Radio-Translator-Setup-*.exe
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+      - name: Publish as a test version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum *.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" *.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --prerelease --title "Radio Translator $GITHUB_REF_NAME" \
+            --notes "Early test version for Windows 10 and 11. Windows may warn that the publisher is unknown: choose More info, then Run anyway."

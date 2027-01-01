@@ -1,0 +1,289 @@
+import { Downsampler, SpeechCutter, RATE } from './audio.js';
+import { TEXTS } from './i18n.js';
+import { PRESETS, RADIOS } from './radios.js';
+
+const $ = (id) => document.getElementById(id);
+const api = window.radio;
+const settings = {
+  to: '', radio: '', kind: 'fm', view: 'simple', source: '', sensitivity: 5, filter: false, from: '', frequency: '',
+  ...JSON.parse(localStorage.getItem('settings') ?? '{}'),
+};
+const save = () => localStorage.setItem('settings', JSON.stringify(settings));
+
+let t = TEXTS.en, names, languages = [];
+const lines = [];
+
+// ---- Language of the interface: the language to read, when we have it ----
+function setTexts(to) {
+  const code = TEXTS[to] ? to : 'en';
+  t = TEXTS[code];
+  document.documentElement.lang = code;
+  names = new Intl.DisplayNames([code], { type: 'language' });
+  for (const node of document.querySelectorAll('[data-t]')) node.textContent = t[node.dataset.t];
+  fill($('to'), languages.map((l) => [l, name(l)]).sort(byName(code)), to);
+  fill($('from'), [['', t.auto], ...languages.map((l) => [l, name(l)]).sort(byName(code))], settings.from);
+  const chosen = $('radio').value || (RADIOS.some((r) => r.name === settings.radio) ? settings.radio : settings.radio ? 'own' : RADIOS[0].name);
+  fill($('radio'), [...RADIOS.map((r) => [r.name, r.name]), ['own', t.otherRadio]], chosen);
+  $('level').setAttribute('aria-label', t.level);
+  showListening();
+  showHeader();
+}
+const byName = (code) => ([, a], [, b]) => a.localeCompare(b, code);
+const name = (code) => { const n = names.of(code); return n[0].toLocaleUpperCase() + n.slice(1); };
+function fill(select, options, value) {
+  select.replaceChildren(...options.map(([v, label]) => new Option(label, v, false, v === value)));
+}
+const showHeader = () => { $('settings').textContent = [settings.radio, settings.to && name(settings.to)].filter(Boolean).join(', '); $('settings').title = t.settings; };
+const megabytes = (bytes) => bytes >= 1e9
+  ? `${(bytes / 1e9).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 })} GB`
+  : `${Math.round(bytes / 1e6)} MB`;
+
+// ---- First use, and changing language or radio ----
+async function showSetup() {
+  await stop();
+  $('app').hidden = true; $('setup').hidden = false;
+  const guess = settings.to || navigator.language.slice(0, 2);
+  const to = languages.includes(guess) ? guess : 'en';
+  if (settings.radio && !RADIOS.some((r) => r.name === settings.radio)) { $('radio-name').value = settings.radio; $('radio-kind').value = settings.kind; }
+  setTexts(to);
+  await updateSetup();
+}
+async function updateSetup() {
+  $('own').hidden = $('radio').value !== 'own';
+  $('radio-name').required = !$('own').hidden;
+  const bytes = await api.missing($('to').value);
+  $('go').textContent = bytes ? t.download(megabytes(bytes)) : t.ready;
+  $('once').hidden = !bytes;
+}
+$('to').onchange = () => { setTexts($('to').value); updateSetup(); };
+$('radio').onchange = async () => { await updateSetup(); if (!$('own').hidden) $('radio-name').focus(); };
+$('setup-form').onsubmit = async (event) => {
+  event.preventDefault();
+  const known = RADIOS.find((r) => r.name === $('radio').value);
+  const radio = known?.name ?? $('radio-name').value.trim();
+  if (!radio) return $('radio-name').focus();
+  const to = $('to').value;
+  const controls = [...$('setup-form').querySelectorAll('button, select, input')];
+  $('setup-error').hidden = true;
+  controls.forEach((c) => { c.disabled = true; });
+  try {
+    if (await api.missing(to)) {
+      $('download').hidden = false;
+      await api.install(to);
+    }
+    Object.assign(settings, { to, radio, kind: known?.kind ?? $('radio-kind').value });
+    save();
+    await showApp();
+  } catch {
+    $('setup-error').textContent = t.downloadFailed;
+    $('setup-error').hidden = false;
+    await updateSetup();
+  } finally {
+    controls.forEach((c) => { c.disabled = false; });
+    $('download').hidden = true;
+  }
+};
+api.onProgress(({ done, total, unpacking }) => {
+  $('bar').value = done / total;
+  $('amount').textContent = unpacking ? t.unpacking : t.progress(megabytes(done), megabytes(total));
+});
+
+// ---- Main screen ----
+async function showApp() {
+  $('setup').hidden = true; $('app').hidden = false;
+  setTexts(settings.to);
+  $('kind').value = settings.kind; $('sensitivity').value = settings.sensitivity;
+  $('filter').checked = settings.filter; $('frequency').value = settings.frequency;
+  document.querySelector(`[name=view][value=${settings.view}]`).checked = true;
+  showView();
+  await listSources();
+  draw();
+  $('listen').focus();
+}
+function showView() { $('panel').hidden = settings.view !== 'advanced'; }
+async function listSources() {
+  const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput' && d.deviceId && !['default', 'communications'].includes(d.deviceId));
+  if (settings.source && devices.length && !devices.some((d) => d.deviceId === settings.source)) settings.source = '';
+  fill($('source'), [['', t.defaultSource], ...devices.map((d, i) => [d.deviceId, d.label || `${t.source} ${i + 1}`])], settings.source);
+}
+navigator.mediaDevices.ondevicechange = listSources;
+$('settings').onclick = showSetup;
+for (const input of document.querySelectorAll('[name=view]')) input.onchange = () => { settings.view = input.value; save(); showView(); draw(); };
+$('source').onchange = async () => { settings.source = $('source').value; save(); if (audio) { await stop(); await start(); } };
+$('filter').onchange = async () => { settings.filter = $('filter').checked; save(); if (audio) { await stop(); await start(); } };
+$('kind').onchange = () => { settings.kind = $('kind').value; save(); tune(); };
+$('sensitivity').oninput = () => { settings.sensitivity = Number($('sensitivity').value); save(); tune(); };
+$('from').onchange = () => { settings.from = $('from').value; save(); };
+$('frequency').oninput = () => { settings.frequency = $('frequency').value.trim(); save(); };
+
+function problem(text) { $('problem').textContent = text ?? ''; $('problem').hidden = !text; }
+
+// ---- Lines ----
+function addLine(result) {
+  const line = { ...result, at: new Date(), frequency: settings.frequency };
+  lines.push(line);
+  const part = (className, text, lang) => {
+    const p = document.createElement('p');
+    p.className = className; p.textContent = text;
+    if (lang) p.lang = lang;
+    return p;
+  };
+  const row = document.createElement('li'), when = document.createElement('div'), body = document.createElement('div');
+  row.className = 'line'; when.className = 'when'; body.className = 'body';
+  when.textContent = clock(line.at);
+  if (line.frequency) { const b = document.createElement('b'); b.textContent = line.frequency; when.append(b); }
+  if (line.translation) body.append(part('heard', `${name(line.from)}: ${line.text}`, line.from), part('read', line.translation, settings.to));
+  else body.append(part('read', line.text, line.from));
+  const note = { 'no-translation': t.noTranslation, 'translation-failed': t.failed }[line.problem] ?? (line.unsure && t.unsure);
+  if (note) body.append(part('mark', note));
+  row.append(when, body);
+  const feed = $('feed');
+  const atEnd = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
+  $('empty').hidden = true;
+  $('lines').append(row);
+  if (atEnd) feed.scrollTop = feed.scrollHeight;
+}
+const clock = (date) => date.toLocaleTimeString('en-GB');
+$('clear').onclick = () => { lines.length = 0; $('lines').replaceChildren(); $('empty').hidden = false; };
+$('save').onclick = async () => {
+  const day = (d) => d.toLocaleDateString('sv');
+  const text = lines.map((l) => [`${day(l.at)} ${clock(l.at)}`, l.frequency && `${l.frequency} MHz`, l.from, l.text, l.translation].map((v) => v || '-').join('\t')).join('\r\n');
+  if (await api.save(`${settings.radio}\r\n${text}\r\n`, `radio-log-${day(new Date())}.txt`)) flash(t.saved);
+};
+
+// ---- Work: one piece at a time, in order ----
+let waiting = 0, chain = Promise.resolve();
+function hear(samples) {
+  waiting++; showListening();
+  const options = { to: settings.to, from: settings.from };
+  chain = chain.then(async () => {
+    try {
+      const result = await api.hear(samples, options);
+      if (result) addLine(result);
+      return Boolean(result);
+    } catch {
+      problem(t.engine);
+      await stop();
+      return false;
+    } finally { waiting--; showListening(); }
+  });
+  return chain;
+}
+
+// ---- Sound ----
+let audio, cutter, starting = false, flashText = '';
+const history = []; // { level, speech } for the display
+const ratio = () => 1 + (PRESETS[settings.kind].ratio - 1) * 2 ** ((5 - settings.sensitivity) / 2);
+const newCutter = (onSpeech) => new SpeechCutter({ ...PRESETS[settings.kind], ratio: ratio(), onSpeech });
+function tune() { if (cutter) { cutter.ratio = ratio(); cutter.hang = PRESETS[settings.kind].hangMs / 20; } }
+
+async function start() {
+  if (audio || starting) return;
+  starting = true; problem(); showListening();
+  let stream;
+  try {
+    await api.start();
+    stream = await navigator.mediaDevices.getUserMedia({
+      // These are made for calls. On radio sound they remove parts of the voice.
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, ...(settings.source && { deviceId: { exact: settings.source } }) },
+    });
+    const context = new AudioContext();
+    await context.audioWorklet.addModule('mic-worklet.js');
+    const down = new Downsampler(context.sampleRate);
+    cutter = newCutter(hear);
+    const mic = new AudioWorkletNode(context, 'mic');
+    mic.port.onmessage = ({ data }) => {
+      cutter?.push(down.push(data));
+      if (cutter) history.push({ level: cutter.level, speech: cutter.open, threshold: cutter.threshold, at: performance.now() });
+      showListening(); draw();
+    };
+    let node = context.createMediaStreamSource(stream);
+    if (settings.filter) {
+      for (const [type, frequency] of [['highpass', 250], ['lowpass', 3000]]) {
+        const filter = new BiquadFilterNode(context, { type, frequency });
+        node = node.connect(filter);
+      }
+    }
+    node.connect(mic);
+    stream.getAudioTracks()[0].onended = async () => { await stop(); problem(t.lost); };
+    audio = { stream, context };
+    api.awake(true);
+    listSources(); // names of devices are known only after permission
+  } catch (error) {
+    stream?.getTracks().forEach((track) => track.stop());
+    cutter = undefined;
+    problem({ NotAllowedError: t.noMic, NotReadableError: t.noMic, NotFoundError: t.noDevice, OverconstrainedError: t.noDevice }[error.name] ?? t.engine);
+  } finally { starting = false; showListening(); draw(); }
+}
+async function stop() {
+  const old = audio, last = cutter;
+  audio = cutter = undefined;
+  if (!old) return;
+  last?.flush(); // finish the sentence that was being heard
+  old.stream.getTracks().forEach((track) => { track.onended = null; track.stop(); });
+  await old.context.close();
+  api.awake(false);
+  history.length = 0;
+  showListening(); draw();
+}
+$('listen').onclick = () => (audio ? stop() : start());
+
+$('open').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  const file = $('file').files[0];
+  $('file').value = '';
+  if (!file) return;
+  problem();
+  let samples;
+  try {
+    const sound = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await file.arrayBuffer());
+    samples = sound.getChannelData(0);
+  } catch { return problem(t.badFile); }
+  const results = [];
+  const own = newCutter((piece) => results.push(hear(piece)));
+  for (let i = 0; i < samples.length; i += RATE) own.push(samples.subarray(i, i + RATE));
+  own.flush();
+  if (!(await Promise.all(results)).some(Boolean) && $('problem').hidden) problem(t.noSpeech);
+};
+
+// ---- Display ----
+function flash(text) { flashText = text; showListening(); setTimeout(() => { flashText = ''; showListening(); }, 2500); }
+function showListening() {
+  const on = Boolean(audio);
+  $('screen').classList.toggle('on', on || waiting > 0);
+  $('listen').textContent = on ? t.stop : t.listen;
+  $('listen').setAttribute('aria-pressed', on);
+  $('listen').disabled = starting;
+  const text = flashText || (starting ? t.starting : waiting > 1 ? t.behind(waiting) : cutter?.open ? t.hearing : waiting ? t.working : on ? t.waiting : t.off);
+  if ($('status').textContent !== text) $('status').textContent = text;
+}
+/** The last 20 seconds: short marks for background, tall ones for what was heard as speech. */
+function draw() {
+  const canvas = $('level'), scale = devicePixelRatio || 1;
+  const width = canvas.width = canvas.clientWidth * scale, height = canvas.height = canvas.clientHeight * scale;
+  if (!width) return;
+  const g = canvas.getContext('2d'), now = performance.now(), step = 5 * scale, count = Math.floor(width / step);
+  while (history[0] && now - history[0].at > 20000) history.shift();
+  const slots = Array.from({ length: count }, () => ({ level: 0, speech: false }));
+  for (const h of history) {
+    const slot = slots[Math.floor((1 - (now - h.at) / 20000) * count)];
+    if (slot) { slot.level = Math.max(slot.level, h.level); slot.speech ||= h.speech; }
+  }
+  const y = (level) => Math.min(1, Math.max(0, (20 * Math.log10(level + 1e-6) + 70) / 64)); // -70 to -6 dB
+  g.fillStyle = getComputedStyle($('screen')).color;
+  slots.forEach((slot, i) => {
+    const tall = Math.max(2 * scale, y(slot.level) * height);
+    g.globalAlpha = slot.speech ? 1 : 0.38;
+    g.fillRect(i * step, height - tall, 3 * scale, tall);
+  });
+  if (cutter && settings.view === 'advanced') { // where speech starts to count
+    g.globalAlpha = 1;
+    g.fillRect(0, height - y(cutter.threshold) * height, width, scale);
+  }
+}
+addEventListener('resize', draw);
+matchMedia('(prefers-color-scheme: dark)').onchange = draw;
+
+languages = await api.languages();
+if (settings.to && settings.radio && languages.includes(settings.to) && !(await api.missing(settings.to))) await showApp();
+else await showSetup();

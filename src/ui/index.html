@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="color-scheme" content="light dark">
+  <title>Radio Translator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="setup" class="setup" hidden>
+    <form id="setup-form">
+      <h1 data-t="setupTitle"></h1>
+      <p class="lead" data-t="setupText"></p>
+      <label class="field"><span data-t="readIn"></span><select id="to" name="to"></select></label>
+      <label class="field"><span data-t="radio"></span><select id="radio" name="radio"></select></label>
+      <div id="own" class="own" hidden>
+        <label class="field"><span data-t="radioName"></span><input id="radio-name" name="name" maxlength="40" autocomplete="off"></label>
+        <label class="field"><span data-t="radioType"></span>
+          <select id="radio-kind"><option value="fm" data-t="fm"></option><option value="hf" data-t="hf"></option></select></label>
+      </div>
+      <p class="note" data-t="rules"></p>
+      <button id="go" class="primary" type="submit"></button>
+      <p id="once" class="note" data-t="once"></p>
+      <div id="download" hidden>
+        <progress id="bar" max="1" value="0"></progress>
+        <p id="amount" class="note" role="status"></p>
+      </div>
+      <p id="setup-error" class="problem" role="alert" hidden></p>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <header>
+      <button id="settings"></button>
+      <fieldset class="views">
+        <legend class="hidden" data-t="view"></legend>
+        <label><input type="radio" name="view" value="simple"><span data-t="simple"></span></label>
+        <label><input type="radio" name="view" value="advanced"><span data-t="advanced"></span></label>
+      </fieldset>
+    </header>
+
+    <main class="feed" id="feed" tabindex="-1">
+      <div id="empty" class="empty"><h1 data-t="emptyTitle"></h1><p data-t="emptyText"></p></div>
+      <ol id="lines" aria-live="polite"></ol>
+    </main>
+
+    <aside id="panel" hidden>
+      <label class="field"><span data-t="source"></span><select id="source"></select></label>
+      <label class="field"><span data-t="radioType"></span>
+        <select id="kind"><option value="fm" data-t="fm"></option><option value="hf" data-t="hf"></option></select></label>
+      <label class="field"><span data-t="sensitivity"></span>
+        <input id="sensitivity" type="range" min="1" max="9" step="1" aria-describedby="sensitivity-help">
+        <small id="sensitivity-help" data-t="sensitivityHelp"></small></label>
+      <label class="check"><input id="filter" type="checkbox"><span><span data-t="filter"></span><small data-t="filterHelp"></small></span></label>
+      <label class="field"><span data-t="spoken"></span><select id="from"></select></label>
+      <label class="field"><span data-t="frequency"></span>
+        <input id="frequency" inputmode="decimal" maxlength="12" placeholder="145.500" autocomplete="off">
+        <small data-t="frequencyHelp"></small></label>
+      <div class="tools">
+        <button id="open" data-t="openFile"></button><input id="file" type="file" accept="audio/*" hidden>
+        <button id="save" data-t="save"></button>
+        <button id="clear" data-t="clear"></button>
+      </div>
+    </aside>
+
+    <footer>
+      <div class="screen" id="screen">
+        <p id="status" role="status"></p>
+        <canvas id="level" role="img"></canvas>
+      </div>
+      <button id="listen" class="primary" aria-pressed="false"></button>
+      <p id="problem" class="problem" role="alert" hidden></p>
+    </footer>
+  </div>
+</body>
+</html>
