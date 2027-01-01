@@ -35,10 +35,13 @@ function isLoop(text) {
   return words.length >= 12 && new Set(words).size / words.length < 0.2;
 }
 
+/** "Uh" alone is a breath or a click in the noise. */
+const isFiller = (text) => /^((uh+|uh?m+|erm|hm+|mm+|ah+|eh+)[\s.,!?…-]*)+$/i.test(text);
+
 /** Turns a raw speech result into { text, unsure }, or null when it holds no words. */
 function readSpeech(result) {
   const text = String(result?.text ?? '').replace(/\s+/g, ' ').trim();
-  if ((text.match(/[\p{L}\p{N}]/gu) ?? []).length < 2 || isLoop(text)) return null;
+  if ((text.match(/[\p{L}\p{N}]/gu) ?? []).length < 2 || isLoop(text) || isFiller(text)) return null;
   const scores = [...(result.ys_log_probs ?? [])].filter(Number.isFinite);
   const average = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
   return { text, score: average, unsure: average < UNSURE };

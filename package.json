@@ -1,7 +1,7 @@
 {
   "name": "radio-translator",
   "productName": "Radio Translator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Put your radio next to your computer and read it in your own language.",
   "author": "Iakovos Tifas",

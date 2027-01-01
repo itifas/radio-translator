@@ -107,5 +107,12 @@ export function readMorse(samples, lastUnit = 0) {
   if (wrong / count > 0.25) return null;
   // One or two letters could be chance: believe them only in the middle of a Morse message.
   if (count < 3 && (purity < 0.5 || !lastUnit || Math.abs(Math.log(unit / lastUnit)) > 0.25)) return null;
-  return { text, wpm: Math.round(wpm), unit, unsure: wrong > 0 || off > 0.18 };
+  return { text, wpm: Math.round(wpm), unit, tone, unsure: wrong > 0 || off > 0.18 };
+}
+
+/** Is `next` the same station still sending? Each has the tone and unit from readMorse and the times from SpeechCutter. */
+export function sameMessage(last, next) {
+  const pause = next.start - last.end;
+  return last.source === next.source && pause > -0.5 && pause < 3.5
+    && Math.abs(last.tone - next.tone) <= 50 && Math.abs(Math.log(last.unit / next.unit)) < 0.25;
 }

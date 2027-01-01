@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MORSE, readMorse } from '../src/ui/morse.js';
+import { MORSE, readMorse, sameMessage } from '../src/ui/morse.js';
 import { RATE, SpeechCutter } from '../src/ui/audio.js';
 
 let seed = 7;
@@ -45,6 +45,18 @@ test('noise, a steady tone and something like a voice are not Morse', () => {
   assert.equal(readMorse(make(() => random() * 0.3)), null);
   assert.equal(readMorse(make((s) => Math.sin(2 * Math.PI * 700 * s) * 0.3)), null);
   assert.equal(readMorse(make((s) => Math.max(0, Math.sin(2 * Math.PI * 4 * s)) * [1, 2, 3, 4, 5, 6].reduce((n, h) => n + Math.sin(2 * Math.PI * 140 * h * s) * 0.1, 0))), null);
+});
+test('one message stays together, another station or a later call does not', () => {
+  const pieces = [];
+  const listen = (...sounds) => {
+    pieces.length = 0;
+    const cutter = new SpeechCutter({ ratio: 1.7, onSpeech: (p, span) => pieces.push({ ...readMorse(p), ...span }) });
+    sounds.forEach((s) => cutter.push(s)); cutter.flush();
+    return pieces.slice(1).map((p, i) => sameMessage(pieces[i], p));
+  };
+  assert.deepEqual(listen(key('CQ CQ CQ DE N0CALL N0CALL PSE K', { wpm: 15 })), [true, true]);
+  assert.deepEqual(listen(key('CQ DE N0CALL K'), key('CQ DE N0CALL K', { pad: 4 })), [false]);
+  assert.deepEqual(listen(key('CQ DE N0CALL K'), key('N0CALL DE N0CALL', { tone: 800 })), [false]);
 });
 test('a live stream gives the whole message', () => {
   let text = '', unit = 0;

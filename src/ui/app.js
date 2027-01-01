@@ -1,6 +1,6 @@
 import { Downsampler, SpeechCutter, RATE } from './audio.js';
 import { TEXTS } from './i18n.js';
-import { readMorse } from './morse.js';
+import { readMorse, sameMessage } from './morse.js';
 import { PRESETS, RADIOS } from './radios.js';
 
 const $ = (id) => document.getElementById(id);
@@ -121,8 +121,18 @@ function problem(text) { $('problem').textContent = text ?? ''; $('problem').hid
 
 // ---- Lines ----
 function addLine(result) {
+  const last = lines.at(-1);
+  // Morse is slow: a message arrives in pieces, and they belong on one line.
+  if (result.morse && last?.morse && last.frequency === settings.frequency && last.text.length < 400 && sameMessage(last.morse, result.morse)) {
+    Object.assign(last, { text: `${last.text} ${result.text}`, wpm: result.wpm, morse: result.morse, unsure: last.unsure || result.unsure });
+    return show(last);
+  }
   const line = { ...result, at: new Date(), frequency: settings.frequency };
   lines.push(line);
+  show(line);
+}
+/** Draws a line, or draws it again in the same place. */
+function show(line) {
   const part = (className, text, lang) => {
     const p = document.createElement('p');
     p.className = className; p.textContent = text;
@@ -142,7 +152,8 @@ function addLine(result) {
   const feed = $('feed');
   const atEnd = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
   $('empty').hidden = true;
-  $('lines').append(row);
+  if (line.row) line.row.replaceWith(row); else $('lines').append(row);
+  line.row = row;
   if (atEnd) feed.scrollTop = feed.scrollHeight;
 }
 const clock = (date) => date.toLocaleTimeString('en-GB');
@@ -156,14 +167,14 @@ $('save').onclick = async () => {
 // ---- Work: one piece at a time, in order ----
 let waiting = 0, chain = Promise.resolve();
 const morse = { unit: 0, at: 0 }; // the speed of the last Morse, kept for a minute
-function hear(samples) {
+function hear(samples, span) {
   waiting++; showListening();
   const options = { to: settings.to, from: settings.from };
   chain = chain.then(async () => {
     try {
       const code = readMorse(samples, performance.now() - morse.at < 60000 ? morse.unit : 0);
       if (code) Object.assign(morse, { unit: code.unit, at: performance.now() });
-      const result = code ? { text: code.text, wpm: code.wpm, unsure: code.unsure, from: 'morse', translation: '' } : await api.hear(samples, options);
+      const result = code ? { text: code.text, wpm: code.wpm, unsure: code.unsure, morse: { ...span, tone: code.tone, unit: code.unit }, from: 'morse', translation: '' } : await api.hear(samples, options);
       if (result) addLine(result);
       return Boolean(result);
     } catch {
@@ -245,7 +256,7 @@ $('file').onchange = async () => {
     samples = sound.getChannelData(0);
   } catch { return problem(t.badFile); }
   const results = [];
-  const own = newCutter((piece) => results.push(hear(piece)));
+  const own = newCutter((piece, span) => results.push(hear(piece, span)));
   for (let i = 0; i < samples.length; i += RATE) own.push(samples.subarray(i, i + RATE));
   own.flush();
   if (!(await Promise.all(results)).some(Boolean) && $('problem').hidden) problem(t.noSpeech);

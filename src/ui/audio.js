@@ -32,7 +32,7 @@ export class SpeechCutter {
     Object.assign(this, { ratio, onSpeech });
     this.hang = hangMs / 20; this.max = maxMs / 20; this.min = minMs / 20;
     this.rest = new Float32Array(0);
-    this.recent = []; this.levels = []; this.level = 0;
+    this.recent = []; this.levels = []; this.level = 0; this.count = 0;
     this.before = []; // the last 300 ms before the opening, so first syllables survive
     this.reset();
   }
@@ -56,7 +56,7 @@ export class SpeechCutter {
     this.levels.push(level);
     if (this.levels.length > 100) this.levels.shift();
     const loud = level > this.threshold;
-    const frame = { samples, level, loud };
+    const frame = { samples, level, loud, at: this.count++ / 50 };
 
     if (!this.open) {
       this.before.push(frame);
@@ -95,9 +95,10 @@ export class SpeechCutter {
   }
 
   #send(frames) {
-    if (frames.filter((f) => f.loud).length < this.min) return;
+    const loud = frames.filter((f) => f.loud);
+    if (loud.length < this.min) return;
     const out = new Float32Array(frames.length * FRAME);
     frames.forEach((f, i) => out.set(f.samples, i * FRAME));
-    this.onSpeech(out);
+    this.onSpeech(out, { source: this, start: loud[0].at, end: loud.at(-1).at }); // seconds since this cutter began
   }
 }

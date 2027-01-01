@@ -81,6 +81,8 @@ app.whenReady().then(() => {
   });
 
   const ours = (url) => String(url).startsWith(`${ORIGIN}/`) || url === ORIGIN;
+  session.defaultSession.setSpellCheckerLanguages([]); // it would download dictionaries
+  session.defaultSession.setSpellCheckerEnabled(false);
   session.defaultSession.setPermissionRequestHandler((contents, permission, answer, details) =>
     answer(permission === 'media' && ours(details.requestingUrl) && !(details.mediaTypes ?? []).includes('video')));
   session.defaultSession.setPermissionCheckHandler((contents, permission, origin) => permission === 'media' && ours(origin));

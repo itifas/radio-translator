@@ -27,7 +27,8 @@ test('call signs alone keep the language of the conversation', () => {
   assert.equal(findLanguage('CQ CQ', 'ru'), 'en');
 });
 test('noise and loops are dropped, weak lines are marked', () => {
-  for (const text of ['', ' . ', 'a', 'you '.repeat(20)]) assert.equal(readSpeech({ text }), null, text);
+  for (const text of ['', ' . ', 'a', 'Uh', 'Um, uh.', 'you '.repeat(20)]) assert.equal(readSpeech({ text }), null, text);
+  for (const text of ['Uh, over.', 'Ahmed', 'CQ']) assert.equal(readSpeech({ text }).text, text);
   assert.equal(readSpeech({ text: 'Good evening', ys_log_probs: [-0.01, -0.02] }).unsure, false);
   assert.equal(readSpeech({ text: 'Good evening', ys_log_probs: [-0.4, -0.3] }).unsure, true);
   assert.equal(tidy('- Добрый вечер', 'Καλησπέρα'), 'Добрый вечер');
