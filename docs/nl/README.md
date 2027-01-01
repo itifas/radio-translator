@@ -18,7 +18,7 @@ De app verstaat 25 gesproken talen en morsecode. Alles draait op je computer: ge
 1. **Download** `Radio-Translator-Setup` van [Releases](https://github.com/itifas/radio-translator/releases) en open het bestand. Windows kan waarschuwen, omdat de app nog niet is ondertekend: kies **Meer informatie** en daarna **Toch uitvoeren**.
 2. **Kies** de taal waarin je wilt lezen en je radio. Staat hij niet in de lijst, typ dan de naam.
 3. **Wacht** op de eerste download, ongeveer 1,5 GB. Dit gebeurt één keer.
-4. Druk op **Listen** en zet je radio harder.
+4. Druk op **Luisteren** en zet je radio harder.
 
 De [handleiding](guide.md) legt elk scherm uit.
 

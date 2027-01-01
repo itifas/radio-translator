@@ -18,7 +18,7 @@ Sovellus ymmärtää 25 puhuttua kieltä ja morseaakkosia. Kaikki toimii omalla 
 1. **Lataa** `Radio-Translator-Setup` [Releases-sivulta](https://github.com/itifas/radio-translator/releases) ja avaa se. Windows voi varoittaa, koska sovellusta ei ole vielä allekirjoitettu: valitse **Lisätietoja** ja sitten **Suorita joka tapauksessa**.
 2. **Valitse** kieli, jolla haluat lukea, ja radiosi. Jos sitä ei ole luettelossa, kirjoita sen nimi.
 3. **Odota** ensimmäistä latausta, noin 1,5 Gt. Se tehdään vain kerran.
-4. Paina **Listen** ja lisää radion äänenvoimakkuutta.
+4. Paina **Kuuntele** ja lisää radion äänenvoimakkuutta.
 
 [Opas](guide.md) selittää jokaisen näytön.
 

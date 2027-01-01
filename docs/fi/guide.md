@@ -8,14 +8,14 @@
 
 Tarvitset Windows 10:n tai 11:n, mikrofonin, noin 4 Gt vapaata levytilaa ensimmäisen latauksen ajaksi ja mieluiten 8 Gt muistia.
 
-Valitse kieli ja radio. Jos käsi- tai autoradiosi ei ole luettelossa, valitse **FM handheld or mobile**, ja lyhytaaltoasemalle **HF with SSB**.
+Valitse kieli ja radio. Jos käsi- tai autoradiosi ei ole luettelossa, valitse **FM, käsi- tai autoradio**, ja lyhytaaltoasemalle **HF ja SSB**.
 
 Ensimmäinen lataus tuo kaikki kielet kerralla. Jos yhteys katkeaa, paina painiketta uudelleen: lataus jatkuu siitä, mihin se jäi.
 
 ## Kuuntelu
 
 1. Aseta radio lähelle mikrofonia ja lisää äänenvoimakkuutta.
-2. Paina **Listen**. Jos Windows kysyy mikrofonista, salli se.
+2. Paina **Kuuntele**. Jos Windows kysyy mikrofonista, salli se.
 3. Kun puhuja lopettaa, sanat tulevat näkyviin ja käännös suurin kirjaimin. Morse näkyy kirjaimina.
 
 Eikö radiota ole käsillä? Toista puhelimella puhe- tai morseäänite tietokoneen vieressä.
@@ -23,7 +23,7 @@ Eikö radiota ole käsillä? Toista puhelimella puhe- tai morseäänite tietokon
 ## Radion liittäminen
 
 - **Mikrofoni:** mitään ei tarvitse ostaa. Pidä kaiutin yhden tai kahden kämmenen leveyden päässä, kovalla mutta ilman säröä.
-- **Äänijohto:** radion kaiutin- tai kuulokelähdöstä äänikortin linjatuloon. Käännä äänenvoimakkuus aivan pienelle ennen liittämistä ja nosta sitä sitten hitaasti. Valitse kortti kohdasta **Sound from**.
+- **Äänijohto:** radion kaiutin- tai kuulokelähdöstä äänikortin linjatuloon. Käännä äänenvoimakkuus aivan pienelle ennen liittämistä ja nosta sitä sitten hitaasti. Valitse kortti kohdasta **Äänilähde**.
 - **USB:** radio, jossa on oma USB-ääni, tai liitäntälaite, kuten Digirig tai SignaLink.
 - **Ohjelmointijohto:** se ei siirrä ääntä, joten sovellus ei voi kuunnella sen kautta.
 
@@ -31,30 +31,28 @@ Eikö radiota ole käsillä? Toista puhelimella puhe- tai morseäänite tietokon
 
 ![Laajennettu näkymä](images/advanced.webp)
 
-Itse sovellus on englanniksi ja kreikaksi, joten alla olevat nimet ovat englanniksi.
-
-- **Sound from**: mikrofoni tai äänikortti, jota kuunnellaan
-- **Radio type**: säätää automaattisen kohinasalvan FM:lle tai SSB:lle
-- **Sensitivity**: suurempi arvo poimii heikomman puheen, mutta myös enemmän kohinaa
-- **Voice filter**: poistaa huminan ja kohinan äänen ulkopuolelta
-- **Spoken language**: automaattinen tai kieli, jota odotat. Valitse kreikka, jos kuulet vain kreikkaa
-- **Frequency (MHz)**: kirjoitetaan jokaisen uuden rivin viereen
-- **Translate a recording**: avaa äänitiedoston, esimerkiksi WAV tai MP3
-- **Save log**: tallentaa kaikki rivit tekstitiedostoon
-- **Clear lines**: tyhjentää näytön
+- **Äänilähde**: mikrofoni tai äänikortti, jota kuunnellaan
+- **Radion tyyppi**: säätää automaattisen kohinasalvan FM:lle tai SSB:lle
+- **Herkkyys**: suurempi arvo poimii heikomman puheen, mutta myös enemmän kohinaa
+- **Puhesuodatin**: poistaa huminan ja kohinan äänen ulkopuolelta
+- **Puhuttu kieli**: automaattinen tai kieli, jota odotat. Valitse kreikka, jos kuulet vain kreikkaa
+- **Taajuus (MHz)**: kirjoitetaan jokaisen uuden rivin viereen
+- **Käännä äänite**: avaa äänitiedoston, esimerkiksi WAV tai MP3
+- **Tallenna loki**: tallentaa kaikki rivit tekstitiedostoon
+- **Tyhjennä rivit**: tyhjentää näytön
 
 ## Ongelmat
 
 - **Mikrofoni ei toimi:** salli Windowsin asetusten tietosuojakohdassa työpöytäsovellusten käyttää mikrofonia.
-- **Tekstiä ei tule:** odota taukoa ja nosta sitten arvoa **Sensitivity**. Pelkkä kohina ei tuota tekstiä.
+- **Tekstiä ei tule:** odota taukoa ja nosta sitten arvoa **Herkkyys**. Pelkkä kohina ei tuota tekstiä.
 - **Teksti on väärin:** siirrä radio lähemmäs tai käytä johtoa. Tarkista nimet, kutsumerkit ja numerot kuuntelemalla.
 - **Se on hidas:** ensimmäinen rivi kestää kauemmin, ja kreikka vaatii enemmän laskentaa. Sulje muita ohjelmia.
 - **Lataus pysähtyi:** tarkista internetyhteys ja vapaa levytila ja paina painiketta uudelleen.
 
 ## Yksityisyys ja internet
 
-Ääni, teksti ja käännökset pysyvät tietokoneellasi. Sovellus estää oman internetyhteytensä ja avaa sen vain kielten lataamista varten sekä, kun painat **Check for updates** kohdassa **Settings**, uudemman version etsimistä varten.
+Ääni, teksti ja käännökset pysyvät tietokoneellasi. Sovellus estää oman internetyhteytensä ja avaa sen vain kielten lataamista varten sekä, kun painat **Etsi päivityksiä** kohdassa **Asetukset**, uudemman version etsimistä varten.
 
-Sovellus ei koskaan tallenna ääntä. Se tallentaa tekstiä vain, kun painat **Save log**.
+Sovellus ei koskaan tallenna ääntä. Se tallentaa tekstiä vain, kun painat **Tallenna loki**.
 
 Jos haluat poistaa kaiken, poista sovelluksen asennus ja kansio `%APPDATA%\Radio Translator`.

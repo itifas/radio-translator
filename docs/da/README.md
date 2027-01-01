@@ -18,7 +18,7 @@ Appen forstår 25 talte sprog og morsekode. Alt kører på din computer: ingen k
 1. **Hent** `Radio-Translator-Setup` fra [Releases](https://github.com/itifas/radio-translator/releases), og åbn filen. Windows advarer måske, fordi appen ikke er signeret endnu: vælg **Flere oplysninger** og derefter **Kør alligevel**.
 2. **Vælg** det sprog, du vil læse på, og din radio. Hvis den ikke er på listen, skriver du dens navn.
 3. **Vent** på den første hentning, cirka 1,5 GB. Det sker kun én gang.
-4. Tryk på **Listen**, og skru op for radioen.
+4. Tryk på **Lyt**, og skru op for radioen.
 
 [Vejledningen](guide.md) forklarer hver skærm.
 

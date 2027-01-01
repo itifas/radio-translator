@@ -18,7 +18,7 @@ Programėlė supranta 25 šnekamąsias kalbas ir Morzės abėcėlę. Viskas veik
 1. **Atsisiųsk** `Radio-Translator-Setup` iš [Releases](https://github.com/itifas/radio-translator/releases) ir atverk. „Windows“ gali įspėti, nes programėlė dar nepasirašyta: pasirink **Daugiau informacijos**, tada **Vis tiek vykdyti**.
 2. **Pasirink** kalbą, kuria nori skaityti, ir savo radiją. Jei jo sąraše nėra, įrašyk pavadinimą.
 3. **Palauk** pirmojo atsisiuntimo, apie 1,5 GB. Tai vyksta tik kartą.
-4. Spausk **Listen** ir pagarsink radiją.
+4. Spausk **Klausytis** ir pagarsink radiją.
 
 [Vadovas](guide.md) paaiškina kiekvieną langą.
 

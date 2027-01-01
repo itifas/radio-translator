@@ -18,7 +18,7 @@ Aplikácia rozumie 25 hovoreným jazykom a Morseovej abecede. Všetko beží na 
 1. **Stiahnite** `Radio-Translator-Setup` z [Releases](https://github.com/itifas/radio-translator/releases) a otvorte ho. Windows môže varovať, pretože aplikácia ešte nie je podpísaná: zvoľte **Ďalšie informácie** a potom **Napriek tomu spustiť**.
 2. **Vyberte** jazyk, v ktorom chcete čítať, a svoje rádio. Ak v zozname nie je, napíšte jeho názov.
 3. **Počkajte** na prvé sťahovanie, asi 1,5 GB. Prebehne iba raz.
-4. Stlačte **Listen** a zosilnite rádio.
+4. Stlačte **Počúvať** a zosilnite rádio.
 
 [Sprievodca](guide.md) vysvetľuje každú obrazovku.
 

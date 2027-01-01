@@ -18,7 +18,7 @@ Az alkalmazás 25 beszélt nyelvet és a morzekódot érti. Minden a saját gép
 1. **Töltsd le** a `Radio-Translator-Setup` fájlt a [Releases](https://github.com/itifas/radio-translator/releases) oldalról, és nyisd meg. A Windows figyelmeztethet, mert az alkalmazás még nincs aláírva: válaszd a **További információ**, majd a **Futtatás mindenképpen** lehetőséget.
 2. **Válaszd ki** a nyelvet, amelyen olvasni szeretnél, és a rádiódat. Ha nincs a listán, írd be a nevét.
 3. **Várd meg** az első letöltést, ami körülbelül 1,5 GB. Ez csak egyszer történik.
-4. Nyomd meg a **Listen** gombot, és hangosítsd fel a rádiót.
+4. Nyomd meg a **Hallgatás** gombot, és hangosítsd fel a rádiót.
 
 Az [útmutató](guide.md) minden képernyőt elmagyaráz.
 

@@ -1,11 +1,11 @@
 name: Correct a translation
-description: Fix a sentence in a guide or README that is not in English
+description: Fix a button, a message or a guide that is not in English
 title: "Translation: "
 labels: [documentation]
 body:
   - type: markdown
     attributes:
-      value: The guides were translated automatically, so every correction helps. For wrong words written by the app itself, use "Report a problem".
+      value: The app and its guides were translated automatically, so every correction helps. When the app misheard or mistranslated a voice, use "Report a problem".
   - type: input
     id: language
     attributes:
@@ -15,7 +15,7 @@ body:
   - type: textarea
     id: now
     attributes:
-      label: The sentence now
+      label: The text now
     validations:
       required: true
   - type: textarea
@@ -29,4 +29,4 @@ body:
     attributes:
       label: Checked
       options:
-        - label: I speak this language and read the whole page, so the "not checked" note can go
+        - label: I speak this language and checked the whole page or app, so the "not checked" note can go

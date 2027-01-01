@@ -18,7 +18,7 @@ Rakendus mõistab 25 kõneldavat keelt ja morsekoodi. Kõik töötab sinu arvuti
 1. **Laadi** [Releases-lehelt](https://github.com/itifas/radio-translator/releases) alla `Radio-Translator-Setup` ja ava see. Windows võib hoiatada, sest rakendus pole veel allkirjastatud: vali **Lisateave** ja seejärel **Käivita ikkagi**.
 2. **Vali** keel, milles soovid lugeda, ja oma raadio. Kui seda loendis pole, kirjuta selle nimi.
 3. **Oota** esimest allalaadimist, umbes 1,5 GB. Seda tehakse üks kord.
-4. Vajuta **Listen** ja keera raadio valjemaks.
+4. Vajuta **Kuula** ja keera raadio valjemaks.
 
 [Juhend](guide.md) selgitab iga vaadet.
 

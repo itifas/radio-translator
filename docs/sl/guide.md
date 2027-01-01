@@ -8,14 +8,14 @@
 
 Potrebujete Windows 10 ali 11, mikrofon, približno 4 GB prostora na disku med prvim prenosom in po možnosti 8 GB pomnilnika.
 
-Izberite jezik in radio. Za ročno ali avtomobilsko postajo, ki je ni na seznamu, izberite **FM handheld or mobile**, za kratkovalovno postajo pa **HF with SSB**.
+Izberite jezik in radio. Za ročno ali avtomobilsko postajo, ki je ni na seznamu, izberite **FM, ročni ali avtomobilski**, za kratkovalovno postajo pa **HF s SSB**.
 
 Prvi prenos prinese vse jezike hkrati. Če se povezava prekine, znova pritisnite gumb: nadaljuje se tam, kjer se je ustavil.
 
 ## Poslušanje
 
 1. Postavite radio blizu mikrofona in povečajte glasnost.
-2. Pritisnite **Listen**. Če Windows vpraša za mikrofon, ga dovolite.
+2. Pritisnite **Poslušaj**. Če Windows vpraša za mikrofon, ga dovolite.
 3. Ko nekdo neha govoriti, se prikažejo besede in prevod z velikimi črkami. Morse se prikaže kot črke.
 
 Nimate radia pri roki? Poleg računalnika s telefona predvajajte posnetek glasu ali Morsejevih znakov.
@@ -23,7 +23,7 @@ Nimate radia pri roki? Poleg računalnika s telefona predvajajte posnetek glasu 
 ## Priključite radio
 
 - **Mikrofon:** ničesar ni treba kupiti. Zvočnik naj bo oddaljen eno ali dve dlani, glasen, a brez popačenja.
-- **Zvočni kabel:** iz izhoda radia za zvočnik ali slušalke v linijski vhod zvočne kartice. Pred priklopom glasnost povsem zmanjšajte, nato jo počasi povečujte. Kartico izberite pod **Sound from**.
+- **Zvočni kabel:** iz izhoda radia za zvočnik ali slušalke v linijski vhod zvočne kartice. Pred priklopom glasnost povsem zmanjšajte, nato jo počasi povečujte. Kartico izberite pod **Zvok iz**.
 - **USB:** radio z lastnim zvokom USB ali vmesnik, kot sta Digirig ali SignaLink.
 - **Programirni kabel:** ne prenaša zvoka, zato aplikacija prek njega ne more poslušati.
 
@@ -31,30 +31,28 @@ Nimate radia pri roki? Poleg računalnika s telefona predvajajte posnetek glasu 
 
 ![Napredni pogled](images/advanced.webp)
 
-Sama aplikacija je v angleščini in grščini, zato so spodnja imena v angleščini.
-
-- **Sound from**: mikrofon ali zvočna kartica, ki jo aplikacija posluša
-- **Radio type**: prilagodi samodejni squelch za FM ali SSB
-- **Sensitivity**: višje ujame šibkejši govor, a tudi več šuma
-- **Voice filter**: odstrani brnenje in sikanje zunaj glasu
-- **Spoken language**: samodejno ali jezik, ki ga pričakujete. Izberite grščino, če boste slišali samo grščino
-- **Frequency (MHz)**: zapiše se ob vsaki novi vrstici
-- **Translate a recording**: odpre zvočno datoteko, na primer WAV ali MP3
-- **Save log**: shrani vse vrstice v besedilno datoteko
-- **Clear lines**: izprazni zaslon
+- **Zvok iz**: mikrofon ali zvočna kartica, ki jo aplikacija posluša
+- **Vrsta radia**: prilagodi samodejni squelch za FM ali SSB
+- **Občutljivost**: višje ujame šibkejši govor, a tudi več šuma
+- **Glasovni filter**: odstrani brnenje in sikanje zunaj glasu
+- **Govorjeni jezik**: samodejno ali jezik, ki ga pričakujete. Izberite grščino, če boste slišali samo grščino
+- **Frekvenca (MHz)**: zapiše se ob vsaki novi vrstici
+- **Prevedi posnetek**: odpre zvočno datoteko, na primer WAV ali MP3
+- **Shrani dnevnik**: shrani vse vrstice v besedilno datoteko
+- **Počisti vrstice**: izprazni zaslon
 
 ## Težave
 
 - **Mikrofon ne deluje:** v nastavitvah sistema Windows pod zasebnostjo dovolite namiznim aplikacijam uporabo mikrofona.
-- **Besedilo se ne prikaže:** počakajte na premor, nato povečajte **Sensitivity**. Sam šum ne da besedila.
+- **Besedilo se ne prikaže:** počakajte na premor, nato povečajte **Občutljivost**. Sam šum ne da besedila.
 - **Besedilo je napačno:** približajte radio ali uporabite kabel. Imena, klicne znake in številke preverite na posluh.
 - **Deluje počasi:** prva vrstica traja dlje, grščina pa zahteva več dela. Zaprite druge programe.
 - **Prenos se je ustavil:** preverite internet in prostor na disku ter znova pritisnite gumb.
 
 ## Zasebnost in internet
 
-Zvok, besedilo in prevodi ostanejo na vašem računalniku. Aplikacija blokira lastno internetno povezavo in jo odpre samo za prenos jezikov ter, ko v **Settings** pritisnete **Check for updates**, za iskanje novejše različice.
+Zvok, besedilo in prevodi ostanejo na vašem računalniku. Aplikacija blokira lastno internetno povezavo in jo odpre samo za prenos jezikov ter, ko v **Nastavitve** pritisnete **Poišči posodobitve**, za iskanje novejše različice.
 
-Aplikacija nikoli ne shranjuje zvoka. Besedilo shrani samo, ko pritisnete **Save log**.
+Aplikacija nikoli ne shranjuje zvoka. Besedilo shrani samo, ko pritisnete **Shrani dnevnik**.
 
 Če želite odstraniti vse, odstranite aplikacijo in izbrišite mapo `%APPDATA%\Radio Translator`.

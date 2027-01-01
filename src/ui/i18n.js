@@ -1,67 +1,30 @@
-const en = {
-  simple: 'Simple', advanced: 'Advanced', view: 'View',
-  setupTitle: 'Read your radio in your own language',
-  setupText: 'Choose two things. Everything runs on this computer, and your audio never leaves it.',
-  readIn: 'I want to read in', radio: 'My radio', otherRadio: 'My radio is not in the list',
-  radioName: 'Name of your radio', radioType: 'Radio type', fm: 'FM handheld or mobile', hf: 'HF with SSB',
-  rules: 'Use it for amateur radio and public broadcasts. Other private communications may be illegal to listen to or share.',
-  download: (size) => `Download ${size} and continue`, ready: 'Continue',
-  once: 'This happens once. Afterwards the app works without internet.',
-  progress: (done, total) => `${done} of ${total}`, unpacking: 'Almost done. Preparing the files.',
-  downloadFailed: 'The download stopped. Check your internet connection and free disk space, then try again. It continues where it stopped.',
-  listen: 'Listen', stop: 'Stop',
-  emptyTitle: 'Put your radio next to the computer', emptyText: 'Turn up its volume, press Listen, and wait for speech or Morse code.',
-  off: 'Not listening', starting: 'Getting ready', waiting: 'Waiting for speech', hearing: 'Hearing speech',
-  working: 'Translating', behind: (n) => `Translating, ${n} waiting`,
-  unsure: 'Weak signal, may be wrong', morse: (wpm) => `Morse, ${wpm} words per minute`, noTranslation: 'No translation for this language yet', failed: 'Could not translate this line',
-  noMic: 'The app cannot use the microphone. In Windows, open Settings, Privacy and security, Microphone, and allow desktop apps.',
-  noDevice: 'No microphone or sound card was found. Connect one and press Listen again.',
-  lost: 'The sound device was disconnected. Connect it and press Listen again.',
-  engine: 'The speech engine stopped. Press Listen to start it again.',
-  noSpeech: 'No speech was found in this file.', badFile: 'This file could not be opened. Try a WAV or MP3 file.',
-  source: 'Sound from', defaultSource: 'Windows default', sensitivity: 'Sensitivity',
-  sensitivityHelp: 'Higher catches weaker speech, and more noise.',
-  filter: 'Voice filter', filterHelp: 'Removes hum and hiss outside the voice.',
-  spoken: 'Spoken language', auto: 'Recognise it for me', frequency: 'Frequency (MHz)', frequencyHelp: 'Written next to each new line.',
-  openFile: 'Translate a recording', save: 'Save log', clear: 'Clear lines', saved: 'Log saved',
-  settings: 'Settings', settingsText: 'Change your language or your radio.', back: 'Cancel', keep: 'Save',
-  version: (v) => `Version ${v}`, offline: 'The app is offline. It connects only to look for updates or to download a language.',
-  findUpdate: 'Check for updates', finding: 'Looking for a newer version', newest: 'You have the newest version. The app is offline again.',
-  found: (v, size) => `Version ${v} is ready to install, ${size}. Your settings and languages stay.`, installUpdate: 'Update now',
-  installing: 'Starting the installer. The app will close and open again.',
-  updateFailed: 'Could not reach GitHub, or the download stopped. Check your internet connection and try again.', level: 'Sound level, last 20 seconds',
-};
-const el = {
-  simple: 'Απλό', advanced: 'Προχωρημένο', view: 'Προβολή',
-  setupTitle: 'Διάβασε το ράδιό σου στη γλώσσα σου',
-  setupText: 'Διάλεξε δύο πράγματα. Όλα τρέχουν σε αυτόν τον υπολογιστή και ο ήχος δεν φεύγει ποτέ από εδώ.',
-  readIn: 'Θέλω να διαβάζω στα', radio: 'Το ράδιό μου', otherRadio: 'Το ράδιό μου δεν είναι στη λίστα',
-  radioName: 'Όνομα του ραδίου', radioType: 'Τύπος ραδίου', fm: 'FM φορητό ή αυτοκινήτου', hf: 'HF με SSB',
-  rules: 'Για ραδιοερασιτεχνικές εκπομπές και δημόσιους σταθμούς. Η ακρόαση ή κοινοποίηση άλλων ιδιωτικών επικοινωνιών μπορεί να είναι παράνομη.',
-  download: (size) => `Λήψη ${size} και συνέχεια`, ready: 'Συνέχεια',
-  once: 'Γίνεται μία φορά. Μετά η εφαρμογή δουλεύει χωρίς internet.',
-  progress: (done, total) => `${done} από ${total}`, unpacking: 'Σχεδόν έτοιμο. Ετοιμάζονται τα αρχεία.',
-  downloadFailed: 'Η λήψη σταμάτησε. Έλεγξε το internet και τον ελεύθερο χώρο στον δίσκο και δοκίμασε ξανά. Συνεχίζει από εκεί που έμεινε.',
-  listen: 'Άκουσε', stop: 'Σταμάτα',
-  emptyTitle: 'Βάλε το ράδιο δίπλα στον υπολογιστή', emptyText: 'Δυνάμωσε τον ήχο του, πάτα Άκουσε και περίμενε ομιλία ή σήματα Morse.',
-  off: 'Δεν ακούει', starting: 'Ετοιμάζεται', waiting: 'Περιμένει ομιλία', hearing: 'Ακούει ομιλία',
-  working: 'Μεταφράζει', behind: (n) => `Μεταφράζει, ${n} σε αναμονή`,
-  unsure: 'Αδύναμο σήμα, ίσως έχει λάθη', morse: (wpm) => `Morse, ${wpm} λέξεις το λεπτό`, noTranslation: 'Δεν υπάρχει ακόμη μετάφραση για αυτή τη γλώσσα', failed: 'Αυτή η γραμμή δεν μεταφράστηκε',
-  noMic: 'Η εφαρμογή δεν μπορεί να χρησιμοποιήσει το μικρόφωνο. Στα Windows άνοιξε Ρυθμίσεις, Προστασία προσωπικών δεδομένων και ασφάλεια, Μικρόφωνο, και επίτρεψε τις εφαρμογές υπολογιστή.',
-  noDevice: 'Δεν βρέθηκε μικρόφωνο ή κάρτα ήχου. Σύνδεσε ένα και πάτα ξανά Άκουσε.',
-  lost: 'Η συσκευή ήχου αποσυνδέθηκε. Σύνδεσέ την και πάτα ξανά Άκουσε.',
-  engine: 'Η αναγνώριση ομιλίας σταμάτησε. Πάτα Άκουσε για να ξεκινήσει ξανά.',
-  noSpeech: 'Δεν βρέθηκε ομιλία σε αυτό το αρχείο.', badFile: 'Το αρχείο δεν άνοιξε. Δοκίμασε WAV ή MP3.',
-  source: 'Ήχος από', defaultSource: 'Προεπιλογή των Windows', sensitivity: 'Ευαισθησία',
-  sensitivityHelp: 'Ψηλότερα πιάνει πιο αδύναμη ομιλία, αλλά και περισσότερο θόρυβο.',
-  filter: 'Φίλτρο φωνής', filterHelp: 'Κόβει βουητό και σφύριγμα έξω από τη φωνή.',
-  spoken: 'Γλώσσα που μιλάνε', auto: 'Να τη βρίσκει μόνο του', frequency: 'Συχνότητα (MHz)', frequencyHelp: 'Γράφεται δίπλα σε κάθε νέα γραμμή.',
-  openFile: 'Μετάφραση ηχογράφησης', save: 'Αποθήκευση log', clear: 'Καθάρισε τις γραμμές', saved: 'Το log αποθηκεύτηκε',
-  settings: 'Ρυθμίσεις', settingsText: 'Άλλαξε τη γλώσσα ή το ράδιό σου.', back: 'Άκυρο', keep: 'Αποθήκευση',
-  version: (v) => `Έκδοση ${v}`, offline: 'Η εφαρμογή είναι offline. Συνδέεται μόνο για έλεγχο updates ή για να κατεβάσει γλώσσα.',
-  findUpdate: 'Έλεγχος για updates', finding: 'Ψάχνει για νεότερη έκδοση', newest: 'Έχεις τη νεότερη έκδοση. Η εφαρμογή είναι ξανά offline.',
-  found: (v, size) => `Η έκδοση ${v} είναι έτοιμη για εγκατάσταση, ${size}. Οι ρυθμίσεις και οι γλώσσες σου μένουν.`, installUpdate: 'Εγκατάσταση τώρα',
-  installing: 'Ξεκινά η εγκατάσταση. Η εφαρμογή θα κλείσει και θα ανοίξει ξανά.',
-  updateFailed: 'Δεν έγινε σύνδεση με το GitHub ή η λήψη σταμάτησε. Έλεγξε το internet και δοκίμασε ξανά.', level: 'Στάθμη ήχου, τελευταία 20 δευτερόλεπτα',
-};
-export const TEXTS = { en, el };
+// One file for each language. Words in {braces} are filled in by the app.
+import bg from './texts/bg.js';
+import cs from './texts/cs.js';
+import da from './texts/da.js';
+import de from './texts/de.js';
+import el from './texts/el.js';
+import en from './texts/en.js';
+import es from './texts/es.js';
+import et from './texts/et.js';
+import fi from './texts/fi.js';
+import fr from './texts/fr.js';
+import hr from './texts/hr.js';
+import hu from './texts/hu.js';
+import it from './texts/it.js';
+import lt from './texts/lt.js';
+import lv from './texts/lv.js';
+import nl from './texts/nl.js';
+import pl from './texts/pl.js';
+import pt from './texts/pt.js';
+import ro from './texts/ro.js';
+import ru from './texts/ru.js';
+import sk from './texts/sk.js';
+import sl from './texts/sl.js';
+import sv from './texts/sv.js';
+import uk from './texts/uk.js';
+
+export const TEXTS = { bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nl, pl, pt, ro, ru, sk, sl, sv, uk };
+
+/** @param {string} text @param {Record<string, string|number>} values */
+export const say = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);

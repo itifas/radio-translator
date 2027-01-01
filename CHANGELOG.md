@@ -4,6 +4,14 @@ Every version is also on the [Releases page](https://github.com/itifas/radio-tra
 
 Versions that start with 0 are early ones. Version 1.0 comes after tests with real radios.
 
+## 0.3.0, 2027-01-01
+
+- The app itself now speaks 24 languages. Its buttons and messages follow the language you choose to read in.
+- Long radio names and long words fit, also in a small window or enlarged to 200%.
+- The guides show the app in their own language.
+
+Except for English, the texts are automatic translations that nobody who speaks the language has checked yet.
+
 ## 0.2.0, 2027-01-01
 
 - Better spoken Greek, with a second speech model that starts by itself. The first start downloads about 560 MB more.

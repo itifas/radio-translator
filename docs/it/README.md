@@ -18,7 +18,7 @@ Capisce 25 lingue parlate e il codice Morse. Tutto funziona sul tuo computer: ne
 1. **Scarica** `Radio-Translator-Setup` da [Releases](https://github.com/itifas/radio-translator/releases) e aprilo. Windows può mostrare un avviso, perché l'app non è ancora firmata: scegli **Ulteriori informazioni**, poi **Esegui comunque**.
 2. **Scegli** la lingua in cui vuoi leggere e la tua radio. Se non è nell'elenco, scrivi il suo nome.
 3. **Aspetta** il primo download, circa 1,5 GB. Succede una volta sola.
-4. Premi **Listen** e alza il volume della radio.
+4. Premi **Ascolta** e alza il volume della radio.
 
 La [guida](guide.md) spiega ogni schermata.
 

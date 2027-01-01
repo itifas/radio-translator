@@ -68,6 +68,10 @@ try {
   await page.waitForFunction(() => !document.querySelector('#update').disabled, null, { timeout: 60_000 });
   console.log(`update: ${await page.textContent('#update-text')}`);
   assert.equal(await reach(), 'offline');
+  // The buttons follow the language, and Cancel brings the old one back.
+  await page.selectOption('#to', 'de');
+  assert.equal(await page.textContent('#setup h1'), 'Einstellungen');
+  await page.selectOption('#to', 'el');
   await page.click('#back');
   await page.waitForSelector('#app:not([hidden])');
   assert.deepEqual(errors, []);

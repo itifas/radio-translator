@@ -1,5 +1,5 @@
 import { Downsampler, SpeechCutter, RATE } from './audio.js';
-import { TEXTS } from './i18n.js';
+import { TEXTS, say } from './i18n.js';
 import { readMorse, sameMessage } from './morse.js';
 import { PRESETS, RADIOS } from './radios.js';
 
@@ -34,7 +34,12 @@ const name = (code) => { const n = names.of(code); return n[0].toLocaleUpperCase
 function fill(select, options, value) {
   select.replaceChildren(...options.map(([v, label]) => new Option(label, v, false, v === value)));
 }
-const showHeader = () => { $('settings').textContent = `${t.settings}: ${[settings.radio, settings.to && name(settings.to)].filter(Boolean).join(', ')}`; };
+function showHeader() {
+  const chosen = [settings.to && name(settings.to), settings.radio].filter(Boolean).join(', ');
+  $('settings').querySelector('b').textContent = t.settings;
+  $('settings').querySelector('span').textContent = chosen;
+  $('settings').title = chosen; // the full text when it is cut
+}
 const megabytes = (bytes) => bytes >= 1e9
   ? `${(bytes / 1e9).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 })} GB`
   : `${Math.round(bytes / 1e6)} MB`;
@@ -61,7 +66,7 @@ async function updateSetup() {
   $('own').hidden = $('radio').value !== 'own';
   $('radio-name').required = !$('own').hidden;
   const bytes = await api.missing($('to').value);
-  $('go').textContent = bytes ? t.download(megabytes(bytes)) : known() ? t.keep : t.ready;
+  $('go').textContent = bytes ? say(t.download, { size: megabytes(bytes) }) : known() ? t.keep : t.ready;
   $('once').hidden = !bytes;
 }
 $('to').onchange = () => { setTexts($('to').value); updateSetup(); };
@@ -103,7 +108,7 @@ function sayUpdate(text, button) {
 }
 function resetUpdate() {
   found = undefined;
-  $('version').textContent = t.version(version);
+  $('version').textContent = say(t.version, { v: version });
   sayUpdate(t.offline, t.findUpdate);
 }
 $('update').onclick = async () => {
@@ -113,7 +118,7 @@ $('update').onclick = async () => {
     if (!found) {
       sayUpdate(t.finding);
       found = await api.findUpdate();
-      sayUpdate(found ? t.found(found.version, megabytes(found.size)) : t.newest, found ? t.installUpdate : t.findUpdate);
+      sayUpdate(found ? say(t.found, { v: found.version, size: megabytes(found.size) }) : t.newest, found ? t.installUpdate : t.findUpdate);
     } else {
       $('download').hidden = false;
       await api.installUpdate();
@@ -126,7 +131,7 @@ $('update').onclick = async () => {
 };
 api.onProgress(({ done, total, unpacking }) => {
   $('bar').value = done / total;
-  $('amount').textContent = unpacking ? t.unpacking : t.progress(megabytes(done), megabytes(total));
+  $('amount').textContent = unpacking ? t.unpacking : say(t.progress, { done: megabytes(done), total: megabytes(total) });
 });
 
 // ---- Main screen ----
@@ -183,7 +188,7 @@ function show(line) {
   row.className = 'line'; when.className = 'when'; body.className = 'body';
   when.textContent = clock(line.at);
   if (line.frequency) { const b = document.createElement('b'); b.textContent = line.frequency; when.append(b); }
-  if (line.wpm) body.append(part('heard', t.morse(line.wpm)), part('read', line.text));
+  if (line.wpm) body.append(part('heard', say(t.morse, { wpm: line.wpm })), part('read', line.text));
   else if (line.translation) body.append(part('heard', `${name(line.from)}: ${line.text}`, line.from), part('read', line.translation, settings.to));
   else body.append(part('read', line.text, line.from));
   const note = { 'no-translation': t.noTranslation, 'translation-failed': t.failed }[line.problem] ?? (line.unsure && t.unsure);
@@ -310,7 +315,7 @@ function showListening() {
   $('listen').textContent = on ? t.stop : t.listen;
   $('listen').setAttribute('aria-pressed', on);
   $('listen').disabled = starting;
-  const text = flashText || (starting ? t.starting : waiting > 1 ? t.behind(waiting) : cutter?.open ? t.hearing : waiting ? t.working : on ? t.waiting : t.off);
+  const text = flashText || (starting ? t.starting : waiting > 1 ? say(t.behind, { n: waiting }) : cutter?.open ? t.hearing : waiting ? t.working : on ? t.waiting : t.off);
   if ($('status').textContent !== text) $('status').textContent = text;
 }
 /** The last 20 seconds: short marks for background, tall ones for what was heard as speech. */

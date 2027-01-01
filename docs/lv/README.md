@@ -18,7 +18,7 @@ Lietotne saprot 25 runātās valodas un Morzes kodu. Viss notiek tavā datorā: 
 1. **Lejupielādē** `Radio-Translator-Setup` no [Releases](https://github.com/itifas/radio-translator/releases) un atver to. Windows var brīdināt, jo lietotne vēl nav parakstīta: izvēlies **Papildinformācija** un tad **Tomēr palaist**.
 2. **Izvēlies** valodu, kurā gribi lasīt, un savu radio. Ja tā nav sarakstā, ieraksti tā nosaukumu.
 3. **Pagaidi** pirmo lejupielādi, apmēram 1,5 GB. Tas notiek tikai vienreiz.
-4. Nospied **Listen** un pagriez radio skaļāk.
+4. Nospied **Klausīties** un pagriez radio skaļāk.
 
 [Ceļvedis](guide.md) izskaidro katru ekrānu.
 

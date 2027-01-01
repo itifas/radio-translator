@@ -18,7 +18,7 @@ Die App versteht 25 gesprochene Sprachen und Morsecode. Alles läuft auf deinem 
 1. **Lade** `Radio-Translator-Setup` von [Releases](https://github.com/itifas/radio-translator/releases) herunter und öffne die Datei. Windows warnt vielleicht, weil die App noch nicht signiert ist: Wähle **Weitere Informationen** und dann **Trotzdem ausführen**.
 2. **Wähle** die Sprache, in der du lesen möchtest, und dein Funkgerät. Steht es nicht in der Liste, gib seinen Namen ein.
 3. **Warte** auf den ersten Download, etwa 1,5 GB. Das passiert nur einmal.
-4. Drücke **Listen** und dreh dein Funkgerät lauter.
+4. Drücke **Zuhören** und dreh dein Funkgerät lauter.
 
 Die [Anleitung](guide.md) erklärt jede Ansicht.
 

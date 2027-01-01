@@ -52,9 +52,9 @@ Every step happens on your computer. The app only receives: it can never make yo
 
 It recognises these by itself: Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese (text only, no translation yet), Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian.
 
-You can read in any of them except Maltese. The buttons of the app are in English and Greek.
+You can read in any of them except Maltese, and the buttons of the app follow the language you choose.
 
-This page and a short guide are also available in all 24 languages, from the list at the top. Those translations were made automatically and nobody who speaks the language has checked them yet. The English text is the reference. [Tell us](https://github.com/itifas/radio-translator/issues/new/choose) when something is wrong.
+This page and a short guide are also available in all 24 languages, from the list at the top. Except for English, the pages and the buttons are automatic translations that nobody who speaks the language has checked yet. The English text is the reference. [Tell us](https://github.com/itifas/radio-translator/issues/new/choose) when something is wrong.
 
 ## Known limits
 
@@ -74,6 +74,7 @@ Use it for amateur radio and for public broadcasts. In many countries it is ille
 - [x] Morse code, letters A to Z and numbers
 - [x] Better Greek speech
 - [x] Updates from inside the app
+- [x] The app in 24 languages
 - [ ] Test with real radios, first the Baofeng UV-9R
 - [ ] Phone version
 - [ ] Read the frequency from radios that support CAT control
