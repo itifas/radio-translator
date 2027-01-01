@@ -12,6 +12,7 @@ Everything runs on your computer. There is no account, no subscription and no cl
 1. It listens to your radio, through a microphone or a cable.
 2. It works out which language it hears.
 3. It writes down the words and shows the translation under them.
+4. If it hears Morse code, it writes down the letters.
 
 It only receives. It can never make your radio transmit.
 
@@ -64,7 +65,7 @@ Tested with computer-made voices and added noise, not yet with a real radio. Rus
 
 - [x] First Windows version
 - [ ] Test with real radios: Baofeng UV-9R
-- [ ] Morse code
+- [x] Morse code, letters A to Z and numbers
 - [ ] Phone version, with the phone's microphone or a sound card
 - [ ] Read the frequency from radios that support CAT control
 - [ ] More languages, such as Turkish, Arabic and Hebrew
@@ -82,7 +83,7 @@ npm start
 npm test
 ```
 
-`npm run catalog` updates the list of translation models, with a fixed hash for each file. A tag such as `v0.1.0` builds the Windows installer, tests it on Windows and publishes it.
+`npm run catalog` updates the list of translation models, with a fixed hash for each file. Publishing a release, such as `v0.1.0`, builds the Windows installer, tests it on Windows and adds it to the release.
 
 ## Licence
 

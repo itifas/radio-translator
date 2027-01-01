@@ -74,10 +74,14 @@ export class SpeechCutter {
     else if (this.frames.length >= this.max) this.#split();
   }
 
-  /** Too long for one piece: cut in the quietest moment of the last five seconds, not inside a word. */
+  /** Too long for one piece: cut in the longest pause of the last eight seconds, not inside a word. */
   #split() {
-    let at = this.frames.length - 1;
-    for (let i = this.frames.length - 250; i < this.frames.length; i++) if (this.frames[i].level < this.frames[at].level) at = i;
+    const from = this.frames.length - 400;
+    let at = this.frames.length - 1, longest = 0, pause = 0;
+    for (let i = from; i < this.frames.length; i++) {
+      pause = this.frames[i].loud ? 0 : pause + 1;
+      if (pause > longest) { longest = pause; at = i - Math.floor(pause / 2); }
+    }
     const after = this.frames.slice(at);
     this.#send(this.frames.slice(0, at));
     this.frames = after;

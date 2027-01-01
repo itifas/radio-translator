@@ -1,5 +1,6 @@
 import { Downsampler, SpeechCutter, RATE } from './audio.js';
 import { TEXTS } from './i18n.js';
+import { readMorse } from './morse.js';
 import { PRESETS, RADIOS } from './radios.js';
 
 const $ = (id) => document.getElementById(id);
@@ -132,7 +133,8 @@ function addLine(result) {
   row.className = 'line'; when.className = 'when'; body.className = 'body';
   when.textContent = clock(line.at);
   if (line.frequency) { const b = document.createElement('b'); b.textContent = line.frequency; when.append(b); }
-  if (line.translation) body.append(part('heard', `${name(line.from)}: ${line.text}`, line.from), part('read', line.translation, settings.to));
+  if (line.wpm) body.append(part('heard', t.morse(line.wpm)), part('read', line.text));
+  else if (line.translation) body.append(part('heard', `${name(line.from)}: ${line.text}`, line.from), part('read', line.translation, settings.to));
   else body.append(part('read', line.text, line.from));
   const note = { 'no-translation': t.noTranslation, 'translation-failed': t.failed }[line.problem] ?? (line.unsure && t.unsure);
   if (note) body.append(part('mark', note));
@@ -153,12 +155,15 @@ $('save').onclick = async () => {
 
 // ---- Work: one piece at a time, in order ----
 let waiting = 0, chain = Promise.resolve();
+const morse = { unit: 0, at: 0 }; // the speed of the last Morse, kept for a minute
 function hear(samples) {
   waiting++; showListening();
   const options = { to: settings.to, from: settings.from };
   chain = chain.then(async () => {
     try {
-      const result = await api.hear(samples, options);
+      const code = readMorse(samples, performance.now() - morse.at < 60000 ? morse.unit : 0);
+      if (code) Object.assign(morse, { unit: code.unit, at: performance.now() });
+      const result = code ? { text: code.text, wpm: code.wpm, unsure: code.unsure, from: 'morse', translation: '' } : await api.hear(samples, options);
       if (result) addLine(result);
       return Boolean(result);
     } catch {
