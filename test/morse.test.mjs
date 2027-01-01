@@ -26,8 +26,8 @@ function key(text, { wpm = 18, tone = 650, level = 0.3, noise = 0.005, sway = 0,
 
 test('reads Morse at slow and fast speeds and other tones', () => {
   for (const wpm of [8, 12, 18, 25, 35]) for (const tone of [450, 600, 815, 1000]) {
-    const r = readMorse(key('CQ CQ DE 5B4ABC K', { wpm, tone }));
-    assert.equal(r?.text, 'CQ CQ DE 5B4ABC K', `${wpm} wpm, ${tone} Hz`);
+    const r = readMorse(key('CQ CQ DE N0CALL K', { wpm, tone }));
+    assert.equal(r?.text, 'CQ CQ DE N0CALL K', `${wpm} wpm, ${tone} Hz`);
     assert.ok(Math.abs(r.wpm - wpm) <= wpm * 0.12, `${r.wpm} for ${wpm}`);
   }
 });
@@ -36,7 +36,7 @@ test('reads hand keying and noise', () => {
   assert.equal(readMorse(key('QTH NICOSIA = TNX 73', { noise: 0.3 }))?.text, 'QTH NICOSIA = TNX 73');
 });
 test('a word with only long marks uses the speed heard before', () => {
-  const { unit } = readMorse(key('CQ DE 5B4ABC'));
+  const { unit } = readMorse(key('CQ DE N0CALL'));
   assert.equal(readMorse(key('TOM', { }), unit)?.text, 'TOM');
   assert.equal(readMorse(key('SHE'), unit)?.text, 'SHE');
 });
@@ -49,7 +49,7 @@ test('noise, a steady tone and something like a voice are not Morse', () => {
 test('a live stream gives the whole message', () => {
   let text = '', unit = 0;
   const cutter = new SpeechCutter({ ratio: 1.7, onSpeech: (p) => { const r = readMorse(p, unit); if (r) { unit = r.unit; text += `${r.text} `; } } });
-  cutter.push(key('CQ CQ CQ DE 5B4ABC 5B4ABC PSE K', { wpm: 15, noise: 0.03, pad: 3 }));
+  cutter.push(key('CQ CQ CQ DE N0CALL N0CALL PSE K', { wpm: 15, noise: 0.03, pad: 3 }));
   cutter.flush();
-  assert.equal(text.trim().replace(/\s+/g, ' '), 'CQ CQ CQ DE 5B4ABC 5B4ABC PSE K');
+  assert.equal(text.trim().replace(/\s+/g, ' '), 'CQ CQ CQ DE N0CALL N0CALL PSE K');
 });

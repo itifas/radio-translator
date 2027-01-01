@@ -22,7 +22,7 @@ test('the language is read from the text', () => {
   for (const [code, text] of Object.entries(cases)) assert.equal(findLanguage(text), code, text);
 });
 test('call signs alone keep the language of the conversation', () => {
-  assert.equal(findLanguage('CQ CQ CQ 5B4ABC', 'de'), 'de');
+  assert.equal(findLanguage('CQ CQ CQ N0CALL', 'de'), 'de');
   assert.equal(findLanguage('73', 'ru'), 'ru');
   assert.equal(findLanguage('CQ CQ', 'ru'), 'en');
 });
