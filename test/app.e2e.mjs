@@ -8,7 +8,7 @@ import path from 'node:path';
 import { _electron } from 'playwright-core';
 
 const data = process.env.RADIO_TRANSLATOR_DATA ?? path.join(tmpdir(), `radio-e2e-${Date.now()}`);
-const sounds = process.env.TEST_SOUNDS; // a folder with de.wav and en.wav
+const sounds = process.env.TEST_SOUNDS; // a folder with de.wav, en.wav and el.wav (see greek-voice.cjs)
 const shots = process.env.TEST_SHOTS ?? path.join(tmpdir(), 'radio-shots');
 mkdirSync(shots, { recursive: true });
 const installed = process.argv[2];
@@ -48,15 +48,15 @@ try {
   await page.check('[name=view][value=advanced]');
   await page.screenshot({ path: path.join(shots, '2-advanced.png') });
 
-  // The Greek model. The voice is German, so the words mean nothing, but they must be written in Greek.
-  await page.selectOption('#from', 'el');
+  // A Greek voice, without telling the app that it is Greek: the second model must take over by itself.
   const before = await page.locator('.line').count();
   clock = Date.now();
-  await page.setInputFiles('#file', path.join(sounds, 'de.wav'));
+  await page.setInputFiles('#file', path.join(sounds, 'el.wav'));
   await page.waitForFunction((n) => document.querySelectorAll('.line').length > n, before, { timeout: 120_000 });
   const greek = await page.textContent('.line:last-child .read');
-  console.log(`greek model after ${Date.now() - clock} ms: ${greek}`);
-  assert.match(greek, /\p{Script=Greek}{3}/u);
+  console.log(`greek voice after ${Date.now() - clock} ms: ${greek}`);
+  assert.match(greek, /όνομά/);
+  assert.match(greek, /σήμα/);
   assert.equal(await page.isHidden('#problem'), true);
 
   // Offline by itself, online only for the button.

@@ -33,6 +33,11 @@ jobs:
           curl -sSfL "$(node -p "require('./src/engine/catalog.json').speech.url")" -o speech.tar.bz2
           mkdir sounds
           /c/Windows/System32/tar.exe -xjf speech.tar.bz2 -C sounds --strip-components 2 '*/test_wavs/*.wav'
+          # A Greek sentence from a computer voice.
+          curl -sSfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-el_GR-rapunzelina-low.tar.bz2 -o voice.tar.bz2
+          /c/Windows/System32/tar.exe -xjf voice.tar.bz2
+          npm install --silent --no-save --prefix tts sherpa-onnx-node@1.12.10
+          node test/greek-voice.cjs tts vits-piper-el_GR-rapunzelina-low sounds/el.wav
           TEST_SOUNDS="$(cygpath -m "$PWD/sounds")" TEST_SHOTS="$(cygpath -m "$PWD/shots")" node test/app.e2e.mjs "$(cygpath -m "$exe")"
           # An update runs the installer like this: it must replace the app and open it again.
           MSYS_NO_PATHCONV=1 "$setup" --updated --force-run
