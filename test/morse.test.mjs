@@ -46,6 +46,15 @@ test('noise, a steady tone and something like a voice are not Morse', () => {
   assert.equal(readMorse(make((s) => Math.sin(2 * Math.PI * 700 * s) * 0.3)), null);
   assert.equal(readMorse(make((s) => Math.max(0, Math.sin(2 * Math.PI * 4 * s)) * [1, 2, 3, 4, 5, 6].reduce((n, h) => n + Math.sin(2 * Math.PI * 140 * h * s) * 0.1, 0))), null);
 });
+test('syllables with the rhythm of Morse are still a voice', () => {
+  const out = [];
+  for (const [seconds, pitch] of [[0.07, 140], [0.2, 150], [0.07, 145], [0.07, 135], [0.2, 140], [0.2, 150]]) {
+    const n = seconds * RATE;
+    for (let i = 0; i < n; i++) out.push(Math.sin((Math.PI * i) / n) * [0.1, 0.1, 0.1, 0.3, 0.1].reduce((sum, level, h) => sum + Math.sin((2 * Math.PI * pitch * (h + 1) * i) / RATE) * level, 0));
+    for (let i = 0; i < 0.07 * RATE; i++) out.push(random() * 0.002);
+  }
+  assert.equal(readMorse(Float32Array.from(out)), null);
+});
 test('one message stays together, another station or a later call does not', () => {
   const pieces = [];
   const listen = (...sounds) => {

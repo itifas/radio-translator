@@ -43,6 +43,16 @@ function runsOf(levels, limit) {
   return merged;
 }
 
+/** How much the strength changes inside the marks: a key gives a flat tone, a voice swells and fades. */
+function unevenness(levels, runs) {
+  const changes = runs.filter((run) => run.on && run.n >= 7).map(({ start, n }) => {
+    const inside = [...levels.subarray(start + 3, start + n - 3)];
+    const middle = mean(inside);
+    return Math.sqrt(mean(inside.map((v) => (v - middle) ** 2))) / middle;
+  });
+  return changes.length ? at(changes.sort((a, b) => a - b), 0.5) : 1;
+}
+
 /**
  * @param lastUnit length of a dot in the piece before, in steps: a word such as "TOM" has no dots to measure
  * @returns {{text, wpm, unit, unsure}|null} null when this is not Morse
@@ -61,6 +71,8 @@ export function readMorse(samples, lastUnit = 0) {
 
   const limit = low + (high - low) * 0.5;
   const runs = runsOf(levels, limit);
+  let start = 0; // where each run begins in `levels`
+  for (const run of runs) { run.start = start; start += run.n; }
   while (runs.length && !runs[0].on) runs.shift();
   while (runs.length && !runs.at(-1).on) runs.pop();
   const marks = runs.filter((r) => r.on).map((r) => r.n);
@@ -105,8 +117,13 @@ export function readMorse(samples, lastUnit = 0) {
   }
   letter();
   if (wrong / count > 0.25) return null;
-  // One or two letters could be chance: believe them only in the middle of a Morse message.
-  if (count < 3 && (purity < 0.5 || !lastUnit || Math.abs(Math.log(unit / lastUnit)) > 0.25)) return null;
+  // A tone that is not clean is a weak signal, or a voice. Pieces of a voice look like E and T, and are never flat.
+  const single = text.replace(/[^ET]/g, '').length / count;
+  if (purity < 0.75 && (single > 0.6 || unevenness(levels, runs) > 0.1)) return null;
+  // A few letters could be chance: believe them only in the middle of a Morse message, or when the tone is clean.
+  const goesOn = lastUnit && Math.abs(Math.log(unit / lastUnit)) <= 0.25;
+  if (count < 5 && purity < 0.5 && !goesOn) return null;
+  if (count < 3 && (purity < 0.5 || !goesOn)) return null;
   return { text, wpm: Math.round(wpm), unit, tone, unsure: wrong > 0 || off > 0.18 };
 }
 
