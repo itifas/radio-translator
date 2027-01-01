@@ -40,7 +40,7 @@ export default {
   noSpeech: "No se encontró voz en este archivo.",
   badFile: "No se pudo abrir el archivo. Prueba con un WAV o MP3.",
   source: "Sonido desde",
-  defaultSource: "Predeterminado de Windows",
+  defaultSource: "El de Windows",
   sensitivity: "Sensibilidad",
   sensitivityHelp: "Más alta capta voces más débiles, y más ruido.",
   filter: "Filtro de voz",

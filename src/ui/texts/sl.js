@@ -40,7 +40,7 @@ export default {
   noSpeech: "V tej datoteki ni govora.",
   badFile: "Datoteke ni bilo mogoče odpreti. Poskusite z datoteko WAV ali MP3.",
   source: "Zvok iz",
-  defaultSource: "Privzeto v sistemu Windows",
+  defaultSource: "Privzeto (Windows)",
   sensitivity: "Občutljivost",
   sensitivityHelp: "Višje ujame šibkejši govor, a tudi več šuma.",
   filter: "Glasovni filter",

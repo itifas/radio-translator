@@ -40,7 +40,7 @@ export default {
   noSpeech: "В этом файле речь не найдена.",
   badFile: "Не удалось открыть файл. Попробуйте WAV или MP3.",
   source: "Звук от",
-  defaultSource: "По умолчанию в Windows",
+  defaultSource: "Как в Windows",
   sensitivity: "Чувствительность",
   sensitivityHelp: "Выше улавливает более слабую речь, но и больше шума.",
   filter: "Фильтр голоса",

@@ -8,7 +8,7 @@
 
 Je hebt Windows 10 of 11 nodig, een microfoon, ongeveer 4 GB vrije schijfruimte tijdens de eerste download en bij voorkeur 8 GB geheugen.
 
-Kies je taal en je radio. Kies voor een portofoon of mobilofoon die niet in de lijst staat **FM, portofoon of mobilofoon**, en voor een kortegolfstation **HF met SSB**.
+Kies je taal en je radio. Kies voor een portofoon of mobilofoon die niet in de lijst staat **FM, portofoon of auto**, en voor een kortegolfstation **HF met SSB**.
 
 De eerste download haalt alle talen in één keer op. Valt de verbinding weg, druk dan opnieuw op de knop: hij gaat verder waar hij was gebleven.
 

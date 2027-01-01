@@ -10,7 +10,7 @@ export default {
   otherRadio: "Mijn radio staat niet in de lijst",
   radioName: "Naam van je radio",
   radioType: "Soort radio",
-  fm: "FM, portofoon of mobilofoon",
+  fm: "FM, portofoon of auto",
   hf: "HF met SSB",
   rules: "Voor amateurradio en openbare uitzendingen. Andere privécommunicatie beluisteren of delen kan verboden zijn.",
   download: "{size} downloaden en doorgaan",

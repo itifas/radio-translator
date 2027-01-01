@@ -10,7 +10,7 @@ export default {
   otherRadio: "Mein Gerät steht nicht in der Liste",
   radioName: "Name deines Funkgeräts",
   radioType: "Art des Funkgeräts",
-  fm: "FM, Hand- oder Mobilgerät",
+  fm: "FM, Hand oder Mobil",
   hf: "HF mit SSB",
   rules: "Für Amateurfunk und öffentliche Sendungen. Andere private Kommunikation zu hören oder weiterzugeben kann verboten sein.",
   download: "{size} herunterladen und weiter",

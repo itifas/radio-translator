@@ -8,7 +8,7 @@
 
 Du brauchst Windows 10 oder 11, ein Mikrofon, etwa 4 GB freien Speicherplatz während des ersten Downloads und am besten 8 GB Arbeitsspeicher.
 
-Wähle deine Sprache und dein Funkgerät. Für ein Hand- oder Mobilfunkgerät, das nicht in der Liste steht, wähle **FM, Hand- oder Mobilgerät**, für eine Kurzwellenstation **HF mit SSB**.
+Wähle deine Sprache und dein Funkgerät. Für ein Hand- oder Mobilfunkgerät, das nicht in der Liste steht, wähle **FM, Hand oder Mobil**, für eine Kurzwellenstation **HF mit SSB**.
 
 Der erste Download bringt alle Sprachen auf einmal. Bricht die Verbindung ab, drücke die Taste noch einmal: Es geht dort weiter, wo es aufgehört hat.
 
