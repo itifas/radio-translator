@@ -7,6 +7,8 @@ Everything runs on your computer. There is no account, no subscription and no cl
 > [!NOTE]
 > This is an early test version for Windows 10 and 11. Expect mistakes, and please report what you find.
 
+![The app after a Morse message and a Russian voice, both test sounds](docs/screenshot.png)
+
 ## What it does
 
 1. It listens to your radio, through a microphone or a cable.
@@ -57,9 +59,15 @@ Use it for amateur radio and for public broadcasts. In many countries it is ille
 
 Automatic text has mistakes, and a translation can even say the opposite of what was said. Uncertain lines are marked, but not every mistake is. Never rely on it for safety or in an emergency.
 
-## What we know so far
+## Known limits
 
-Tested with computer-made voices and added noise, not yet with a real radio. Russian, Ukrainian and English were understood well in moderate noise. Greek speech had many mistakes. It kept up easily on a 4-core processor, without a graphics card. Morse was read correctly from 8 to 35 words per minute, and in a first live test from a phone speaker to a laptop microphone.
+- **Greek speech** has many mistakes in this version, and can even come out as English words. A better model is being tested.
+- It has not been tested with a real radio yet, only with a phone speaker next to a laptop microphone, computer-made voices and added noise.
+- In those tests English and Russian were understood well, and Ukrainian well in moderate noise. The other languages had little or no testing.
+- Morse was read correctly from 8 to 35 words per minute. Messages with very weak or uneven keying may not be.
+- The installer is not signed yet, so Windows shows a warning.
+
+It kept up easily on a 4-core processor, without a graphics card.
 
 ## Planned
 
