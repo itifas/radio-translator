@@ -1,0 +1,42 @@
+name: Report a problem
+description: Something does not work, or the app wrote the wrong words
+title: "Problem: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in any language. Please do not attach recordings of other people, and write `N0CALL` instead of real call signs.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: For wrong text, write what was said and what the app wrote.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the app
+      description: Shown under Settings, for example 0.2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: sound
+    attributes:
+      label: How does the sound reach the computer?
+      options:
+        - Microphone next to the radio
+        - Audio cable and sound card
+        - USB from the radio or an interface
+        - A recording
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: radio
+    attributes:
+      label: Your radio
+  - type: input
+    id: language
+    attributes:
+      label: Spoken language

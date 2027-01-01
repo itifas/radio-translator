@@ -1,0 +1,24 @@
+# Changelog
+
+Every version is also on the [Releases page](https://github.com/itifas/radio-translator/releases), with its installer.
+
+Versions that start with 0 are early ones. Version 1.0 comes after tests with real radios.
+
+## 0.2.0, 2027-01-01
+
+- Better spoken Greek, with a second speech model that starts by itself. The first start downloads about 560 MB more.
+- Settings with **Check for updates**. The app blocks its own internet connection the rest of the time.
+- A Morse message stays on one line, and lines with only "uh" are left out.
+- Guides for first steps, connecting a radio, the Advanced view, problems and privacy.
+- README and a short guide in 24 languages. Except for the English text, these are automatic translations that nobody who speaks the language has checked yet.
+
+Known limits: not tested with a real radio, and most languages had little or no testing. Greek can still be wrong, and its lines take several seconds.
+
+## 0.1.0, 2027-01-01
+
+- First version for Windows 10 and 11.
+- Listens through a microphone or sound card, recognises 25 languages and translates them on your computer.
+- Reads Morse code.
+- Simple and Advanced views, in English and Greek.
+
+Known problem: spoken Greek is often wrong, and can come out as English words.

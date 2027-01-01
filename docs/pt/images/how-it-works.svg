@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 690 640" width="690" height="640" role="img">
+<style>text{font:500 15px system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;fill:#1a242a;text-anchor:middle}.b{fill:#fff;stroke:#b9c3c9}.b.k{fill:#f5a93b;stroke:#f5a93b}.b.d{fill:#1a242a;stroke:#1a242a}text.d{fill:#fff}text.l{font-size:14px;font-weight:400;fill:#4b5a63}polyline{fill:none;stroke:#4b5a63;stroke-width:1.5}</style>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#4b5a63"/></marker></defs>
+<rect x="-10" width="690" height="640" rx="14" fill="#eef1f3"/>
+<polyline points="300,70 300,92 170,92 170,138" marker-end="url(#a)"/><polyline points="360,70 360,92 490,92 490,138" marker-end="url(#a)"/>
+<polyline points="170,186 170,208 300,208 300,228" marker-end="url(#a)"/><polyline points="490,186 490,208 360,208 360,228" marker-end="url(#a)"/>
+<polyline points="330,276 330,318" marker-end="url(#a)"/>
+<polyline points="300,366 300,388 170,388 170,434" marker-end="url(#a)"/><polyline points="360,366 360,388 490,388 490,434" marker-end="url(#a)"/>
+<polyline points="490,482 490,512" marker-end="url(#a)"/>
+<polyline points="170,482 170,583 183,583" marker-end="url(#a)"/><polyline points="490,560 490,583 477,583" marker-end="url(#a)"/>
+<rect class="b d" x="185" y="24" width="290" height="46" rx="8"/><text class="d" x="330" y="53">O seu rádio</text><rect class="b " x="25" y="140" width="290" height="46" rx="8"/><text class="" x="170" y="169">Microfone</text><rect class="b " x="345" y="140" width="290" height="46" rx="8"/><text class="" x="490" y="169">Placa de som</text><rect class="b " x="185" y="230" width="290" height="46" rx="8"/><text class="" x="330" y="259">Encontrar a transmissão</text><rect class="b k" x="185" y="320" width="290" height="46" rx="8"/><text class="k" x="330" y="349">Morse ou voz?</text><rect class="b " x="25" y="436" width="290" height="46" rx="8"/><text class="" x="170" y="465">Ler as letras</text><rect class="b " x="345" y="436" width="290" height="46" rx="8"/><text class="" x="490" y="465">Escrever as palavras</text><rect class="b " x="345" y="514" width="290" height="46" rx="8"/><text class="" x="490" y="543">Traduzir para a sua língua</text>
+<rect class="b d" x="185" y="574" width="290" height="46" rx="8"/><text class="d" x="330" y="603">O seu ecrã</text>
+<text class="l" x="182" y="118" style="text-anchor:start">altifalante</text><text class="l" x="502" y="118" style="text-anchor:start">cabo de áudio ou USB</text>
+<text class="l" x="182" y="414" style="text-anchor:start">Morse</text><text class="l" x="502" y="414" style="text-anchor:start">voz</text>
+</svg>

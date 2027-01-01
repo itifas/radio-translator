@@ -1,8 +1,19 @@
 # Contributing
 
-Reports from real radios help the most. [Open an issue](https://github.com/itifas/radio-translator/issues) with your radio, how it is connected, the spoken language, and what the app wrote.
+Everyone is welcome to suggest something, in any language.
 
-Please do not attach recordings of other people, and use the placeholder `N0CALL` instead of real call signs.
+| You want to | Use |
+|---|---|
+| Report a problem or wrong text | [Problem form](https://github.com/itifas/radio-translator/issues/new?template=problem.yml) |
+| Suggest an idea | [Idea form](https://github.com/itifas/radio-translator/issues/new?template=idea.yml) |
+| Correct a translated guide | [Translation form](https://github.com/itifas/radio-translator/issues/new?template=translation.yml) |
+| Change the text or code yourself | A pull request from your own fork |
+
+Reports from real radios help the most. Please do not attach recordings of other people, and use the placeholder `N0CALL` instead of real call signs.
+
+A pull request is a suggestion too: nothing changes here until the owner of the repository has read and accepted it. Keep each one to a single change. For a larger change, open an idea first.
+
+The guides in other languages are in `docs`, one folder for each language, such as `docs/el`. The English text is the reference.
 
 ## Run it from the code
 
@@ -25,6 +36,6 @@ npm test
 
 ## Publish a version
 
-1. Change `version` in `package.json`.
+1. Change `version` in `package.json` and add the version to `CHANGELOG.md`.
 2. Publish a release with the same number, such as `v0.2.0`. GitHub then builds the installer, tests it on Windows and adds it to the release. This takes about ten minutes.
 3. The app offers the update as soon as the installer is there.

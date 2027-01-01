@@ -1,3 +1,5 @@
+[Български](docs/bg/README.md) | [Čeština](docs/cs/README.md) | [Dansk](docs/da/README.md) | [Deutsch](docs/de/README.md) | [Eesti](docs/et/README.md) | [Ελληνικά](docs/el/README.md) | **English** | [Español](docs/es/README.md) | [Français](docs/fr/README.md) | [Hrvatski](docs/hr/README.md) | [Italiano](docs/it/README.md) | [Latviešu](docs/lv/README.md) | [Lietuvių](docs/lt/README.md) | [Magyar](docs/hu/README.md) | [Nederlands](docs/nl/README.md) | [Polski](docs/pl/README.md) | [Português](docs/pt/README.md) | [Română](docs/ro/README.md) | [Русский](docs/ru/README.md) | [Slovenčina](docs/sk/README.md) | [Slovenščina](docs/sl/README.md) | [Suomi](docs/fi/README.md) | [Svenska](docs/sv/README.md) | [Українська](docs/uk/README.md)
+
 # Radio Translator
 
 [![Tests](https://github.com/itifas/radio-translator/actions/workflows/test.yml/badge.svg)](https://github.com/itifas/radio-translator/actions/workflows/test.yml)
@@ -34,19 +36,7 @@ The [first steps guide](docs/first-steps.md) shows every screen.
 
 ## How it works
 
-```mermaid
-flowchart TD
-    radio["Your radio"] -->|speaker| mic["Microphone"]
-    radio -->|audio cable or USB| card["Sound card"]
-    mic --> cut["Find the transmission<br/>automatic squelch"]
-    card --> cut
-    cut --> kind{"Morse or voice?"}
-    kind -->|Morse| morse["Read the letters"]
-    kind -->|voice| speech["Write down the words"]
-    speech --> translate["Translate into your language"]
-    morse --> screen["Your screen"]
-    translate --> screen
-```
+![How it works: Your radio → Microphone / Sound card → Find the transmission → Morse or voice? → Read the letters / Write down the words, Translate into your language → Your screen](docs/images/how-it-works.svg)
 
 Every step happens on your computer. The app only receives: it can never make your radio transmit.
 
@@ -62,7 +52,9 @@ Every step happens on your computer. The app only receives: it can never make yo
 
 It recognises these by itself: Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese (text only, no translation yet), Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian.
 
-The app itself speaks English and Greek.
+You can read in any of them except Maltese. The buttons of the app are in English and Greek.
+
+This page and a short guide are also available in all 24 languages, from the list at the top. Those translations were made automatically and nobody who speaks the language has checked them yet. The English text is the reference. [Tell us](https://github.com/itifas/radio-translator/issues/new/choose) when something is wrong.
 
 ## Known limits
 
@@ -87,12 +79,21 @@ Use it for amateur radio and for public broadcasts. In many countries it is ille
 - [ ] Read the frequency from radios that support CAT control
 - [ ] More languages, such as Turkish, Arabic and Hebrew
 
+## Suggestions
+
+Everyone can help, and you do not need to write code:
+
+- [Report a problem](https://github.com/itifas/radio-translator/issues/new?template=problem.yml)
+- [Suggest an idea](https://github.com/itifas/radio-translator/issues/new?template=idea.yml)
+- [Correct a translation](https://github.com/itifas/radio-translator/issues/new?template=translation.yml)
+- Change the text or the code yourself and open a pull request: [CONTRIBUTING.md](CONTRIBUTING.md) explains how
+
+[CHANGELOG.md](CHANGELOG.md) shows what each version brought.
+
 ## Built with
 
 - Speech: [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) by NVIDIA (CC BY 4.0), and [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) by OpenAI (MIT) for Greek, both through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache 2.0)
 - Translation: [Firefox Translations models](https://github.com/mozilla/firefox-translations-models) and [Bergamot](https://github.com/browsermt/bergamot-translator) (MPL 2.0)
-
-Want to help or change the code? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
