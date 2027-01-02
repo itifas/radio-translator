@@ -66,7 +66,7 @@ const handlers = {
     await installing;
   },
   async save(text, name) {
-    const { filePath } = await dialog.showSaveDialog(window, { defaultPath: name, filters: [{ name: 'Text', extensions: ['txt'] }] });
+    const { filePath } = await dialog.showSaveDialog(window, { defaultPath: name, filters: [name.endsWith('.csv') ? { name: 'CSV', extensions: ['csv'] } : { name: 'Text', extensions: ['txt'] }] });
     if (!filePath) return false;
     await fs.promises.writeFile(filePath, `\uFEFF${text}`); // the mark lets Notepad and Excel read Greek and Cyrillic
     return true;
@@ -95,7 +95,7 @@ const checks = {
   missing: (to) => LANGUAGE.test(to),
   install: (to) => LANGUAGE.test(to),
   hear: (samples, o) => samples instanceof Float32Array && samples.length <= 16000 * 40 && LANGUAGE.test(o?.to) && (!o.from || LANGUAGE.test(o.from)),
-  save: (text, name) => typeof text === 'string' && /^[\w.-]+\.txt$/.test(name),
+  save: (text, name) => typeof text === 'string' && /^[\w.-]+\.(txt|csv)$/.test(name),
 };
 
 app.whenReady().then(() => {

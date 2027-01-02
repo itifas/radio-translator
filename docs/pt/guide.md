@@ -27,6 +27,12 @@ Não tem um rádio à mão? Reproduza no telemóvel uma gravação de voz ou de 
 - **USB:** um rádio com áudio USB próprio, ou uma interface como Digirig ou SignaLink.
 - **Cabo de programação:** não transporta som, por isso a aplicação não consegue ouvir por ele.
 
+## Indicativos e livro de registo
+
+Cada linha começa com o indicativo da estação, ou com **Estação 1** enquanto a aplicação não o ouviu. Quando a estação o diz, mudam também as suas linhas anteriores. Um ponto de interrogação significa que a aplicação não tem a certeza. Prima um indicativo para o corrigir.
+
+O **Livro de registo** junta as estações sozinho, com hora e frequência, e guarda-as até as apagar. **Guardar livro** cria um ficheiro para Excel.
+
 ## Vista avançada
 
 ![Vista avançada](images/advanced.webp)
@@ -38,7 +44,7 @@ Não tem um rádio à mão? Reproduza no telemóvel uma gravação de voz ou de 
 - **Língua falada**: automática, ou a língua que espera. Escolha grego se só for ouvir grego
 - **Frequência (MHz)**: escrita ao lado de cada linha nova
 - **Traduzir uma gravação**: abre um ficheiro de som, como WAV ou MP3
-- **Guardar registo**: guarda todas as linhas num ficheiro de texto
+- **Guardar texto**: guarda todas as linhas num ficheiro de texto
 - **Limpar linhas**: limpa o ecrã
 
 ## Problemas
@@ -53,6 +59,6 @@ Não tem um rádio à mão? Reproduza no telemóvel uma gravação de voz ou de 
 
 O som, o texto e as traduções ficam no seu computador. A aplicação bloqueia a sua própria ligação à internet e só a abre para transferir as línguas e, quando carrega em **Procurar atualizações** em **Definições**, para procurar uma versão mais recente.
 
-A aplicação nunca guarda som. Só guarda texto quando carrega em **Guardar registo**.
+A aplicação nunca guarda som. Só guarda texto quando carrega em **Guardar texto**. Só o livro de registo é guardado automaticamente, neste computador, até o apagar.
 
 Para remover tudo, desinstale a aplicação e apague a pasta `%APPDATA%\Radio Translator`.

@@ -41,6 +41,7 @@
   <div id="app" class="app" hidden>
     <header>
       <button id="settings"><b></b> <span></span></button>
+      <button id="show-log"></button>
       <fieldset class="views">
         <legend class="hidden" data-t="view"></legend>
         <label><input type="radio" name="view" value="simple"><span data-t="simple"></span></label>
@@ -52,6 +53,25 @@
       <div id="empty" class="empty"><h1 data-t="emptyTitle"></h1><p data-t="emptyText"></p></div>
       <ol id="lines" aria-live="polite"></ol>
     </main>
+
+    <section class="feed" id="logbook" aria-labelledby="log-title" hidden>
+      <h1 id="log-title" data-t="logbook"></h1>
+      <p id="log-empty" class="lead" data-t="logbookEmpty"></p>
+      <div id="log-full">
+        <table>
+          <thead><tr><th scope="col" data-t="callSign"></th><th scope="col" data-t="heardAt"></th><th scope="col">MHz</th><th scope="col" data-t="spokenIn"></th><th scope="col" data-t="lineCount"></th><td></td></tr></thead>
+          <tbody id="entries"></tbody>
+        </table>
+        <div class="buttons"><button id="save-log" data-t="saveLogbook"></button><button id="clear-log"></button></div>
+      </div>
+    </section>
+    <template id="correct">
+      <form class="correct">
+        <label class="field"><span data-t="callSign"></span><input name="call" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
+        <label class="check"><input name="all" type="checkbox" checked><span data-t="allLines"></span></label>
+        <div class="buttons"><button class="primary" type="submit" data-t="keep"></button><button type="button" data-t="back"></button></div>
+      </form>
+    </template>
 
     <aside id="panel" hidden>
       <label class="field"><span data-t="source"></span><select id="source"></select></label>

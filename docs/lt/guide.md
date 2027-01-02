@@ -27,6 +27,12 @@ Neturi radijo po ranka? Telefonu šalia kompiuterio paleisk balso arba Morzės �
 - **USB:** radijas su savo USB garsu arba sąsaja, pavyzdžiui, Digirig ar SignaLink.
 - **Programavimo laidas:** jis neperduoda garso, todėl programėlė per jį klausytis negali.
 
+## Šaukiniai ir stočių žurnalas
+
+Kiekviena eilutė prasideda stoties šaukiniu arba **Stotis 1**, kol programa jo neišgirdo. Kai stotis jį pasako, pasikeičia ir ankstesnės jos eilutės. Klaustukas reiškia, kad programa nėra tikra. Paspauskite šaukinį, kad jį pataisytumėte.
+
+**Stočių žurnalas** pats renka stotis, su laiku ir dažniu, ir saugo jas, kol jų neištrinsite. **Įrašyti žurnalą** sukuria failą programai „Excel“.
+
 ## Išplėstinis rodinys
 
 ![Išplėstinis rodinys](images/advanced.webp)
@@ -38,7 +44,7 @@ Neturi radijo po ranka? Telefonu šalia kompiuterio paleisk balso arba Morzės �
 - **Šnekama kalba**: automatiškai arba kalba, kurios tikiesi. Rinkis graikų, jei girdėsi tik graikiškai
 - **Dažnis (MHz)**: rašomas šalia kiekvienos naujos eilutės
 - **Išversti įrašą**: atveria garso failą, pavyzdžiui, WAV arba MP3
-- **Įrašyti žurnalą**: įrašo visas eilutes į tekstinį failą
+- **Įrašyti tekstą**: įrašo visas eilutes į tekstinį failą
 - **Išvalyti eilutes**: išvalo ekraną
 
 ## Problemos
@@ -53,6 +59,6 @@ Neturi radijo po ranka? Telefonu šalia kompiuterio paleisk balso arba Morzės �
 
 Garsas, tekstas ir vertimai lieka tavo kompiuteryje. Programėlė blokuoja savo interneto ryšį ir atveria jį tik kalboms atsisiųsti ir, kai skiltyje **Nustatymai** paspaudi **Ieškoti naujinimų**, naujesnei versijai ieškoti.
 
-Programėlė niekada neįrašo garso. Tekstą ji įrašo tik tada, kai paspaudi **Įrašyti žurnalą**.
+Programėlė niekada neįrašo garso. Tekstą ji įrašo tik tada, kai paspaudi **Įrašyti tekstą**. Pats išsaugomas tik stočių žurnalas, šiame kompiuteryje, kol jo neištrinsite.
 
 Norėdamas pašalinti viską, išdiek programėlę ir ištrink aplanką `%APPDATA%\Radio Translator`.

@@ -27,6 +27,12 @@ Nav radio pa rokai? Atskaņo tālrunī balss vai Morzes ierakstu blakus datoram.
 - **USB:** radio ar savu USB audio vai saskarne, piemēram, Digirig vai SignaLink.
 - **Programmēšanas kabelis:** tas nepārraida skaņu, tāpēc lietotne caur to nevar klausīties.
 
+## Izsaukuma signāli un staciju žurnāls
+
+Katra rinda sākas ar stacijas izsaukuma signālu vai ar **Stacija 1**, kamēr lietotne to nav dzirdējusi. Kad stacija to nosauc, mainās arī tās agrākās rindas. Jautājuma zīme nozīmē, ka lietotne nav droša. Nospiediet izsaukuma signālu, lai to labotu.
+
+**Staciju žurnāls** pats apkopo stacijas, ar laiku un frekvenci, un glabā tās, līdz jūs tās izdzēšat. **Saglabāt žurnālu** izveido failu programmai Excel.
+
 ## Paplašinātais skats
 
 ![Paplašinātais skats](images/advanced.webp)
@@ -38,7 +44,7 @@ Nav radio pa rokai? Atskaņo tālrunī balss vai Morzes ierakstu blakus datoram.
 - **Runātā valoda**: automātiski vai valoda, kuru gaidi. Izvēlies grieķu valodu, ja dzirdēsi tikai to
 - **Frekvence (MHz)**: tiek rakstīta blakus katrai jaunai rindai
 - **Pārtulkot ierakstu**: atver skaņas failu, piemēram, WAV vai MP3
-- **Saglabāt žurnālu**: saglabā visas rindas teksta failā
+- **Saglabāt tekstu**: saglabā visas rindas teksta failā
 - **Notīrīt rindas**: iztukšo ekrānu
 
 ## Problēmas
@@ -53,6 +59,6 @@ Nav radio pa rokai? Atskaņo tālrunī balss vai Morzes ierakstu blakus datoram.
 
 Skaņa, teksts un tulkojumi paliek tavā datorā. Lietotne bloķē savu interneta savienojumu un atver to tikai, lai lejupielādētu valodas un, kad sadaļā **Iestatījumi** nospied **Meklēt atjauninājumus**, lai meklētu jaunāku versiju.
 
-Lietotne nekad nesaglabā skaņu. Tekstu tā saglabā tikai tad, kad nospied **Saglabāt žurnālu**.
+Lietotne nekad nesaglabā skaņu. Tekstu tā saglabā tikai tad, kad nospied **Saglabāt tekstu**. Tikai staciju žurnāls saglabājas pats, šajā datorā, līdz jūs to izdzēšat.
 
 Lai noņemtu visu, atinstalē lietotni un izdzēs mapi `%APPDATA%\Radio Translator`.

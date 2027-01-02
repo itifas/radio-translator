@@ -27,6 +27,12 @@ Nemáte po ruce rádio? Přehrajte vedle počítače z telefonu nahrávku hlasu 
 - **USB:** rádio s vlastním USB zvukem nebo rozhraní, například Digirig či SignaLink.
 - **Programovací kabel:** nepřenáší zvuk, takže přes něj aplikace poslouchat nemůže.
 
+## Značky a staniční deník
+
+Každý řádek začíná značkou stanice, nebo **Stanice 1**, dokud ji aplikace neuslyší. Jakmile ji stanice řekne, změní se i její dřívější řádky. Otazník znamená, že si aplikace není jistá. Stisknutím značky ji opravíte.
+
+**Staniční deník** sbírá stanice sám, s časem a kmitočtem, a uchovává je, dokud je nesmažete. **Uložit deník** vytvoří soubor pro Excel.
+
 ## Rozšířené zobrazení
 
 ![Rozšířené zobrazení](images/advanced.webp)
@@ -38,7 +44,7 @@ Nemáte po ruce rádio? Přehrajte vedle počítače z telefonu nahrávku hlasu 
 - **Mluvený jazyk**: automaticky, nebo jazyk, který čekáte. Zvolte řečtinu, pokud uslyšíte jen řečtinu
 - **Frekvence (MHz)**: zapíše se vedle každého nového řádku
 - **Přeložit nahrávku**: otevře zvukový soubor, například WAV nebo MP3
-- **Uložit záznam**: uloží všechny řádky do textového souboru
+- **Uložit text**: uloží všechny řádky do textového souboru
 - **Vymazat řádky**: vyprázdní obrazovku
 
 ## Problémy
@@ -53,6 +59,6 @@ Nemáte po ruce rádio? Přehrajte vedle počítače z telefonu nahrávku hlasu 
 
 Zvuk, text a překlady zůstávají na vašem počítači. Aplikace blokuje své vlastní připojení k internetu a otevře ho jen ke stažení jazyků a, když v **Nastavení** stisknete **Hledat aktualizace**, k hledání novější verze.
 
-Aplikace nikdy neukládá zvuk. Text ukládá jen tehdy, když stisknete **Uložit záznam**.
+Aplikace nikdy neukládá zvuk. Text ukládá jen tehdy, když stisknete **Uložit text**. Jen staniční deník se ukládá sám, v tomto počítači, dokud ho nesmažete.
 
 Chcete-li vše odebrat, odinstalujte aplikaci a smažte složku `%APPDATA%\Radio Translator`.

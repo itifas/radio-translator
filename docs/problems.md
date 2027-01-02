@@ -24,6 +24,10 @@ In Windows, open **Settings**, **Privacy and security**, **Microphone**, and all
 - Lines marked **Weak signal, may be wrong** are guesses.
 - Names, call signs and numbers are the hardest. Check them by ear.
 
+## The call sign is wrong or missing
+
+Press it, or **Station 1** in its place, and write the right one. [Call signs and logbook](logbook.md) explains how the app finds them.
+
 ## It is slow
 
 The first line takes longer, because the app is loading. Greek needs more work than the other languages. Closing other programs helps.

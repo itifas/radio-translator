@@ -23,6 +23,11 @@
    "tokens.txt"
   ]
  },
+ "voice": {
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+  "download": 28281165,
+  "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b"
+ },
  "pairs": {
   "bg-en": {
    "model": {

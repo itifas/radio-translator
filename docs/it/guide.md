@@ -27,6 +27,12 @@ Non hai una radio a portata di mano? Riproduci dal telefono una registrazione di
 - **USB:** una radio con audio USB proprio, o un'interfaccia come Digirig o SignaLink.
 - **Cavo di programmazione:** non trasporta audio, quindi l'app non può ascoltare da lì.
 
+## Nominativi e logbook
+
+Ogni riga inizia con il nominativo della stazione, o con **Stazione 1** finché l’app non lo ha sentito. Quando la stazione lo dice, cambiano anche le sue righe precedenti. Un punto interrogativo significa che l’app non è sicura. Premi un nominativo per correggerlo.
+
+Il **Logbook** raccoglie da solo le stazioni, con ora e frequenza, e le conserva finché non le elimini. **Salva logbook** crea un file per Excel.
+
 ## Vista avanzata
 
 ![Vista avanzata](images/advanced.webp)
@@ -38,7 +44,7 @@ Non hai una radio a portata di mano? Riproduci dal telefono una registrazione di
 - **Lingua parlata**: automatica, o la lingua che ti aspetti. Scegli greco se sentirai solo greco
 - **Frequenza (MHz)**: scritta accanto a ogni nuova riga
 - **Traduci una registrazione**: apre un file audio, per esempio WAV o MP3
-- **Salva registro**: salva tutte le righe in un file di testo
+- **Salva testo**: salva tutte le righe in un file di testo
 - **Cancella righe**: svuota lo schermo
 
 ## Problemi
@@ -53,6 +59,6 @@ Non hai una radio a portata di mano? Riproduci dal telefono una registrazione di
 
 Audio, testo e traduzioni restano sul tuo computer. L'app blocca la propria connessione a internet e la apre solo per scaricare le lingue e, quando premi **Cerca aggiornamenti** in **Impostazioni**, per cercare una versione più recente.
 
-L'app non salva mai l'audio. Salva il testo solo quando premi **Salva registro**.
+L'app non salva mai l'audio. Salva il testo solo quando premi **Salva testo**. Solo il logbook viene conservato da solo, su questo computer, finché non lo elimini.
 
 Per togliere tutto, disinstalla l'app ed elimina la cartella `%APPDATA%\Radio Translator`.

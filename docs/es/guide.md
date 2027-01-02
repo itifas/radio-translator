@@ -27,6 +27,12 @@ La primera descarga trae todos los idiomas a la vez. Si se corta la conexión, p
 - **USB:** una radio con audio USB propio, o una interfaz como Digirig o SignaLink.
 - **Cable de programación:** no lleva sonido, así que la aplicación no puede escuchar por él.
 
+## Indicativos y libro de guardia
+
+Cada línea empieza con el indicativo de la estación, o con **Estación 1** mientras la aplicación no lo haya oído. Cuando la estación lo dice, cambian también sus líneas anteriores. Un signo de interrogación significa que la aplicación no está segura. Pulsa un indicativo para corregirlo.
+
+El **Libro de guardia** reúne las estaciones solo, con hora y frecuencia, y las guarda hasta que las borres. **Guardar libro** crea un archivo para Excel.
+
 ## Vista avanzada
 
 ![Vista avanzada](images/advanced.webp)
@@ -38,7 +44,7 @@ La primera descarga trae todos los idiomas a la vez. Si se corta la conexión, p
 - **Idioma hablado**: automático, o el idioma que esperas. Elige griego si solo vas a oír griego
 - **Frecuencia (MHz)**: se escribe junto a cada línea nueva
 - **Traducir una grabación**: abre un archivo de sonido, como WAV o MP3
-- **Guardar registro**: guarda todas las líneas en un archivo de texto
+- **Guardar texto**: guarda todas las líneas en un archivo de texto
 - **Borrar líneas**: vacía la pantalla
 
 ## Problemas
@@ -53,6 +59,6 @@ La primera descarga trae todos los idiomas a la vez. Si se corta la conexión, p
 
 El sonido, el texto y las traducciones se quedan en tu ordenador. La aplicación bloquea su propia conexión a internet y solo la abre para descargar los idiomas y, cuando pulsas **Buscar actualizaciones** en **Ajustes**, para buscar una versión más nueva.
 
-La aplicación nunca guarda sonido. Solo guarda texto cuando pulsas **Guardar registro**.
+La aplicación nunca guarda sonido. Solo guarda texto cuando pulsas **Guardar texto**. Solo el libro de guardia se guarda solo, en este ordenador, hasta que lo borres.
 
 Para quitarlo todo, desinstala la aplicación y borra la carpeta `%APPDATA%\Radio Translator`.

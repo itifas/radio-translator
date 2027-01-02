@@ -4,6 +4,16 @@ Every version is also on the [Releases page](https://github.com/itifas/radio-tra
 
 Versions that start with 0 are early ones. Version 1.0 comes after tests with real radios.
 
+## 0.4.0, 2027-01-02
+
+- Every line shows the call sign of the station that speaks, from voice and from Morse. Until it says one, it is **Station 1**, **Station 2** and so on. When it does, its earlier lines change too.
+- A question mark shows that a call sign is not certain. Press it to correct it, for one line or for the whole station.
+- A **logbook** that fills by itself, with time, frequency and language. It stays on your computer, and you can save it for Excel.
+- A spelled call sign stays a call sign in the translation. Before, "November zero" became the month of November.
+- The app downloads one more small file once, 28 MB, to tell voices apart.
+
+Known limits: tested with computer-made voices, not with a real radio. In English, about 9 of 10 lines got the right call sign. Other languages do less well.
+
 ## 0.3.0, 2027-01-01
 
 - The app itself now speaks 24 languages. Its buttons and messages follow the language you choose to read in.

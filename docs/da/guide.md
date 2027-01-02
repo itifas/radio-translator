@@ -27,6 +27,12 @@ Ingen radio ved hånden? Afspil en optagelse af en stemme eller af morse fra tel
 - **USB:** en radio med egen USB-lyd eller et interface som Digirig eller SignaLink.
 - **Programmeringskabel:** det overfører ikke lyd, så appen kan ikke lytte gennem det.
 
+## Kaldesignaler og logbog
+
+Hver linje begynder med stationens kaldesignal, eller med **Station 1**, så længe appen ikke har hørt det. Når stationen siger det, ændres dens tidligere linjer også. Et spørgsmålstegn betyder, at appen ikke er sikker. Tryk på et kaldesignal for at rette det.
+
+**Logbog** samler selv stationerne, med tid og frekvens, og beholder dem, til du sletter dem. **Gem logbog** laver en fil til Excel.
+
 ## Avanceret visning
 
 ![Avanceret visning](images/advanced.webp)
@@ -38,7 +44,7 @@ Ingen radio ved hånden? Afspil en optagelse af en stemme eller af morse fra tel
 - **Talt sprog**: automatisk, eller det sprog du venter. Vælg græsk, hvis du kun vil høre græsk
 - **Frekvens (MHz)**: skrives ved siden af hver ny linje
 - **Oversæt en optagelse**: åbner en lydfil, for eksempel WAV eller MP3
-- **Gem log**: gemmer alle linjer i en tekstfil
+- **Gem tekst**: gemmer alle linjer i en tekstfil
 - **Ryd linjer**: tømmer skærmen
 
 ## Problemer
@@ -53,6 +59,6 @@ Ingen radio ved hånden? Afspil en optagelse af en stemme eller af morse fra tel
 
 Lyd, tekst og oversættelser bliver på din computer. Appen spærrer sin egen internetforbindelse og åbner den kun for at hente sprogene og, når du trykker på **Søg efter opdateringer** i **Indstillinger**, for at lede efter en nyere version.
 
-Appen gemmer aldrig lyd. Den gemmer kun tekst, når du trykker på **Gem log**.
+Appen gemmer aldrig lyd. Den gemmer kun tekst, når du trykker på **Gem tekst**. Kun logbogen gemmes af sig selv, på denne computer, til du sletter den.
 
 For at fjerne alt afinstallerer du appen og sletter mappen `%APPDATA%\Radio Translator`.

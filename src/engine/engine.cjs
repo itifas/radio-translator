@@ -13,14 +13,14 @@ const UNSURE_CYRILLIC = -0.6;
 const CYRILLIC = ['bg', 'ru', 'uk'];
 
 class Engine {
-  #recognizer; #greek; #last = 'en';
+  #recognizer; #greek; #voice; #hideCalls; #last = 'en';
   constructor(models) {
     this.models = models;
     this.translator = new Translator((pair) => models.readPair(pair));
   }
 
   async start() {
-    const { OfflineRecognizer } = require('sherpa-onnx-node');
+    const { OfflineRecognizer, SpeakerEmbeddingExtractor } = require('sherpa-onnx-node');
     const numThreads = Math.max(1, Math.min(4, Math.floor(os.availableParallelism() / 2)));
     const file = (name) => path.join(this.models.speechFolder, name);
     this.#recognizer = new OfflineRecognizer({
@@ -41,7 +41,18 @@ class Engine {
       this.#greek = () => recognizer;
       return recognizer;
     };
+    this.#voice = this.models.hasVoice() ? new SpeakerEmbeddingExtractor({ model: this.models.voiceFile, numThreads: 1 }) : null;
+    ({ hideCalls: this.#hideCalls } = await import('../ui/callsigns.js'));
     await this.translator.start();
+  }
+
+  /** 192 numbers that describe the voice: pieces of one speaker get similar ones. */
+  #describe(samples) {
+    if (!this.#voice || samples.length < RATE / 2) return undefined;
+    const stream = this.#voice.createStream();
+    stream.acceptWaveform({ sampleRate: RATE, samples });
+    stream.inputFinished();
+    return this.#voice.compute(stream, false);
   }
 
   #read(recognizer, samples) {
@@ -64,7 +75,7 @@ class Engine {
     return greek && findLanguage(greek.text, 'en') === 'el' ? { ...greek, unsure: heard.score < UNSURE_GREEK } : null;
   }
 
-  /** @returns {Promise<{text, from, translation, unsure, problem?}|null>} null = nothing was said */
+  /** @returns {Promise<{text, from, translation, unsure, voice?, seconds, problem?}|null>} null = nothing was said */
   async hear(samples, { to, from = '' }) {
     let heard = readSpeech(this.#read(this.#recognizer, samples));
     if (!heard) return null;
@@ -72,10 +83,11 @@ class Engine {
 
     const language = from || findLanguage(heard.text, this.#last);
     this.#last = language;
-    const line = { text: heard.text, unsure: heard.unsure, from: language, translation: '' };
+    const line = { text: heard.text, unsure: heard.unsure, from: language, translation: '', voice: this.#describe(samples), seconds: samples.length / RATE };
     if (language === to) return line;
     if (!this.models.canTranslate(language, to)) return { ...line, problem: 'no-translation' };
-    const translate = () => tidy(this.translator.translate(heard.text, language, to), heard.text);
+    const { hidden, back } = this.#hideCalls(heard.text, language);
+    const translate = () => tidy(back?.(this.translator.translate(hidden, language, to)) ?? this.translator.translate(heard.text, language, to), heard.text);
     try {
       try {
         line.translation = translate();

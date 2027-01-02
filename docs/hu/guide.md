@@ -27,6 +27,12 @@ Nincs kéznél rádió? Játssz le a telefonodon egy beszéd- vagy morzefelvéte
 - **USB:** saját USB-hanggal rendelkező rádió, vagy olyan illesztő, mint a Digirig vagy a SignaLink.
 - **Programozókábel:** nem visz át hangot, ezért az alkalmazás nem tud rajta keresztül hallgatni.
 
+## Hívójelek és állomásnapló
+
+Minden sor az állomás hívójelével kezdődik, vagy ezzel: **1. állomás**, amíg az alkalmazás nem hallotta. Amint az állomás bemondja, a korábbi sorai is megváltoznak. A kérdőjel azt jelenti, hogy az alkalmazás nem biztos benne. Kattints egy hívójelre a javításához.
+
+Az **Állomásnapló** magától gyűjti az állomásokat, idővel és frekvenciával, és megőrzi őket, amíg nem törlöd. A **Napló mentése** gomb fájlt készít az Excelhez.
+
 ## Haladó nézet
 
 ![Haladó nézet](images/advanced.webp)
@@ -38,7 +44,7 @@ Nincs kéznél rádió? Játssz le a telefonodon egy beszéd- vagy morzefelvéte
 - **Beszélt nyelv**: automatikus, vagy a várt nyelv. Válaszd a görögöt, ha csak görögöt fogsz hallani
 - **Frekvencia (MHz)**: minden új sor mellé odaírja
 - **Felvétel fordítása**: hangfájlt nyit meg, például WAV vagy MP3 formátumban
-- **Napló mentése**: minden sort szövegfájlba ment
+- **Szöveg mentése**: minden sort szövegfájlba ment
 - **Sorok törlése**: kiüríti a képernyőt
 
 ## Problémák
@@ -53,6 +59,6 @@ Nincs kéznél rádió? Játssz le a telefonodon egy beszéd- vagy morzefelvéte
 
 A hang, a szöveg és a fordítások a gépeden maradnak. Az alkalmazás letiltja a saját internetkapcsolatát, és csak a nyelvek letöltéséhez nyitja meg, illetve akkor, amikor a **Beállítások** részben megnyomod a **Frissítések keresése** gombot, hogy újabb változatot keressen.
 
-Az alkalmazás soha nem ment hangot. Szöveget csak akkor ment, ha megnyomod a **Napló mentése** gombot.
+Az alkalmazás soha nem ment hangot. Szöveget csak akkor ment, ha megnyomod a **Szöveg mentése** gombot. Csak az állomásnapló mentődik magától, ezen a számítógépen, amíg nem törlöd.
 
 Ha mindent el akarsz távolítani, távolítsd el az alkalmazást, és töröld a `%APPDATA%\Radio Translator` mappát.

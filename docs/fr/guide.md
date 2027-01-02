@@ -27,6 +27,12 @@ Pas de radio sous la main ? Faites jouer un enregistrement de voix ou de Morse p
 - **USB :** une radio avec son propre audio USB, ou une interface comme Digirig ou SignaLink.
 - **Câble de programmation :** il ne transporte pas de son, l'application ne peut donc pas écouter par lui.
 
+## Indicatifs et carnet de trafic
+
+Chaque ligne commence par l’indicatif de la station, ou par **Station 1** tant que l’application ne l’a pas entendu. Dès que la station le donne, ses lignes précédentes changent aussi. Un point d’interrogation signifie que l’application n’est pas sûre. Appuyez sur un indicatif pour le corriger.
+
+Le **Carnet de trafic** rassemble tout seul les stations, avec l’heure et la fréquence, et les garde jusqu’à ce que vous les supprimiez. **Enregistrer le carnet** crée un fichier pour Excel.
+
 ## Vue avancée
 
 ![Vue avancée](images/advanced.webp)
@@ -38,7 +44,7 @@ Pas de radio sous la main ? Faites jouer un enregistrement de voix ou de Morse p
 - **Langue parlée**: automatique, ou la langue attendue. Choisissez le grec si vous n'entendrez que du grec
 - **Fréquence (MHz)**: écrite à côté de chaque nouvelle ligne
 - **Traduire un enregistrement**: ouvre un fichier son, par exemple WAV ou MP3
-- **Enregistrer le journal**: enregistre toutes les lignes dans un fichier texte
+- **Enregistrer le texte**: enregistre toutes les lignes dans un fichier texte
 - **Effacer les lignes**: vide l'écran
 
 ## Problèmes
@@ -53,6 +59,6 @@ Pas de radio sous la main ? Faites jouer un enregistrement de voix ou de Morse p
 
 Le son, le texte et les traductions restent sur votre ordinateur. L'application bloque sa propre connexion internet et ne l'ouvre que pour télécharger les langues et, quand vous appuyez sur **Chercher une mise à jour** dans **Réglages**, pour chercher une version plus récente.
 
-L'application n'enregistre jamais le son. Elle n'enregistre le texte que si vous appuyez sur **Enregistrer le journal**.
+L'application n'enregistre jamais le son. Elle n'enregistre le texte que si vous appuyez sur **Enregistrer le texte**. Seul le carnet de trafic est conservé automatiquement, sur cet ordinateur, jusqu’à ce que vous le supprimiez.
 
 Pour tout supprimer, désinstallez l'application et effacez le dossier `%APPDATA%\Radio Translator`.

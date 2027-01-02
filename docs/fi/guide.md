@@ -27,6 +27,12 @@ Eikö radiota ole käsillä? Toista puhelimella puhe- tai morseäänite tietokon
 - **USB:** radio, jossa on oma USB-ääni, tai liitäntälaite, kuten Digirig tai SignaLink.
 - **Ohjelmointijohto:** se ei siirrä ääntä, joten sovellus ei voi kuunnella sen kautta.
 
+## Kutsut ja lokikirja
+
+Jokainen rivi alkaa aseman kutsulla, tai tekstillä **Asema 1**, kunnes sovellus on kuullut kutsun. Kun asema sanoo sen, myös sen aiemmat rivit muuttuvat. Kysymysmerkki tarkoittaa, että sovellus ei ole varma. Korjaa kutsu painamalla sitä.
+
+**Lokikirja** kerää asemat itse, ajan ja taajuuden kanssa, ja säilyttää ne, kunnes poistat ne. **Tallenna lokikirja** luo tiedoston Exceliä varten.
+
 ## Laajennettu näkymä
 
 ![Laajennettu näkymä](images/advanced.webp)
@@ -38,7 +44,7 @@ Eikö radiota ole käsillä? Toista puhelimella puhe- tai morseäänite tietokon
 - **Puhuttu kieli**: automaattinen tai kieli, jota odotat. Valitse kreikka, jos kuulet vain kreikkaa
 - **Taajuus (MHz)**: kirjoitetaan jokaisen uuden rivin viereen
 - **Käännä äänite**: avaa äänitiedoston, esimerkiksi WAV tai MP3
-- **Tallenna loki**: tallentaa kaikki rivit tekstitiedostoon
+- **Tallenna teksti**: tallentaa kaikki rivit tekstitiedostoon
 - **Tyhjennä rivit**: tyhjentää näytön
 
 ## Ongelmat
@@ -53,6 +59,6 @@ Eikö radiota ole käsillä? Toista puhelimella puhe- tai morseäänite tietokon
 
 Ääni, teksti ja käännökset pysyvät tietokoneellasi. Sovellus estää oman internetyhteytensä ja avaa sen vain kielten lataamista varten sekä, kun painat **Etsi päivityksiä** kohdassa **Asetukset**, uudemman version etsimistä varten.
 
-Sovellus ei koskaan tallenna ääntä. Se tallentaa tekstiä vain, kun painat **Tallenna loki**.
+Sovellus ei koskaan tallenna ääntä. Se tallentaa tekstiä vain, kun painat **Tallenna teksti**. Vain lokikirja tallentuu itsestään, tälle tietokoneelle, kunnes poistat sen.
 
 Jos haluat poistaa kaiken, poista sovelluksen asennus ja kansio `%APPDATA%\Radio Translator`.

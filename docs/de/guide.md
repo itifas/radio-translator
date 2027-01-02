@@ -27,6 +27,12 @@ Kein Funkgerät zur Hand? Spiele neben dem Computer eine Sprach- oder Morseaufna
 - **USB:** ein Funkgerät mit eigenem USB-Audio oder ein Interface wie Digirig oder SignaLink.
 - **Programmierkabel:** Es überträgt keinen Ton, die App kann darüber also nicht zuhören.
 
+## Rufzeichen und Logbuch
+
+Jede Zeile beginnt mit dem Rufzeichen der Station, oder mit **Station 1**, solange die App es nicht gehört hat. Sobald die Station es nennt, ändern sich auch ihre früheren Zeilen. Ein Fragezeichen heißt, dass die App nicht sicher ist. Drücke auf ein Rufzeichen, um es zu korrigieren.
+
+Das **Logbuch** sammelt die Stationen von selbst, mit Uhrzeit und Frequenz, und behält sie, bis du sie löschst. **Logbuch speichern** erstellt eine Datei für Excel.
+
 ## Erweiterte Ansicht
 
 ![Erweiterte Ansicht](images/advanced.webp)
@@ -38,7 +44,7 @@ Kein Funkgerät zur Hand? Spiele neben dem Computer eine Sprach- oder Morseaufna
 - **Gesprochene Sprache**: automatisch, oder die Sprache, die du erwartest. Wähle Griechisch, wenn du nur Griechisch hörst
 - **Frequenz (MHz)**: steht neben jeder neuen Zeile
 - **Aufnahme übersetzen**: öffnet eine Tondatei, zum Beispiel WAV oder MP3
-- **Protokoll speichern**: speichert alle Zeilen in einer Textdatei
+- **Text speichern**: speichert alle Zeilen in einer Textdatei
 - **Zeilen löschen**: leert den Bildschirm
 
 ## Probleme
@@ -53,6 +59,6 @@ Kein Funkgerät zur Hand? Spiele neben dem Computer eine Sprach- oder Morseaufna
 
 Ton, Text und Übersetzungen bleiben auf deinem Computer. Die App sperrt ihre eigene Internetverbindung und öffnet sie nur, um die Sprachen herunterzuladen und, wenn du unter **Einstellungen** auf **Nach Updates suchen** drückst, nach einer neueren Version zu suchen.
 
-Die App speichert niemals Ton. Text speichert sie nur, wenn du **Protokoll speichern** drückst.
+Die App speichert niemals Ton. Text speichert sie nur, wenn du **Text speichern** drückst. Nur das Logbuch wird von selbst gespeichert, auf diesem Computer, bis du es löschst.
 
 Um alles zu entfernen, deinstalliere die App und lösche den Ordner `%APPDATA%\Radio Translator`.

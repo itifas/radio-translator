@@ -43,7 +43,7 @@ test('the catalogue is pinned and covers every spoken language but Maltese', () 
       for (const f of Object.values(parts)) assert.ok(/^https:\/\/storage\.googleapis\.com\//.test(f.url) && /^[0-9a-f]{64}$/.test(f.sha256));
     }
   }
-  for (const kind of ['speech', 'greek']) assert.match(catalog[kind].sha256, /^[0-9a-f]{64}$/);
+  for (const kind of ['speech', 'greek', 'voice']) assert.match(catalog[kind].sha256, /^[0-9a-f]{64}$/);
 });
 
 test('the Greek model opens with its own tokens, and words keep their numbers', () => {
@@ -80,7 +80,7 @@ async function shop(run) {
   mkdirSync(path.join(root, 'make/speech-x'), { recursive: true });
   writeFileSync(path.join(root, 'make/speech-x/tokens.txt'), createHash('sha512').update('x').digest('hex').repeat(500));
   execFileSync('tar', ['-cjf', path.join(root, 's.tbz'), '-C', path.join(root, 'make'), 'speech-x']);
-  const files = { '/speech': readFileSync(path.join(root, 's.tbz')) };
+  const files = { '/speech': readFileSync(path.join(root, 's.tbz')), '/voice': Buffer.from('a plain file') };
   const requests = [];
   const state = { damage: false, cutAt: 0 };
   const pair = (name) => Object.fromEntries(['model', 'vocab', 'shortlist'].map((part) => {
@@ -100,6 +100,7 @@ async function shop(run) {
   const base = `http://127.0.0.1:${server.address().port}`;
   const list = {
     speech: { url: '/speech', folder: 'speech-x', files: ['tokens.txt'], download: files['/speech'].length, sha256: sha(files['/speech']) },
+    voice: { url: '/voice', download: files['/voice'].length, sha256: sha(files['/voice']) },
     pairs: { 'ru-en': pair('ru-en'), 'el-en': pair('el-en'), 'en-el': pair('en-el'), 'en-ru': pair('en-ru') },
   };
   const models = new Models(path.join(root, 'models'), { list, fetch: (url, options) => fetch(base + url, options) });
@@ -113,6 +114,8 @@ test('the first download brings every language, and nothing twice', () => shop(a
   assert.equal(last.done, last.total);
   assert.equal(models.missing('el').bytes, 0);
   assert.ok(existsSync(path.join(models.speechFolder, 'tokens.txt')));
+  assert.equal(readFileSync(models.voiceFile, 'utf8'), 'a plain file');
+  assert.ok(models.hasVoice());
   assert.ok(models.canTranslate('ru', 'el') && !models.canTranslate('ru', 'de') && !models.canTranslate('mt', 'el'));
   const count = requests.length;
   await models.install('el');

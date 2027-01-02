@@ -1,7 +1,9 @@
 import { Downsampler, SpeechCutter, RATE } from './audio.js';
 import { TEXTS, say } from './i18n.js';
+import { Logbook, csv, named } from './logbook.js';
 import { readMorse, sameMessage } from './morse.js';
 import { PRESETS, RADIOS } from './radios.js';
+import { Stations } from './stations.js';
 
 const $ = (id) => document.getElementById(id);
 const api = window.radio;
@@ -13,6 +15,8 @@ const save = () => localStorage.setItem('settings', JSON.stringify(settings));
 
 let t = TEXTS.en, names, languages = [];
 const lines = [];
+const stations = new Stations();
+const logbook = new Logbook({ read: () => localStorage.getItem('logbook'), write: (text) => localStorage.setItem('logbook', text) });
 
 // ---- Language of the interface: the language to read, when we have it ----
 function setTexts(to) {
@@ -26,6 +30,8 @@ function setTexts(to) {
   const chosen = $('radio').value || (RADIOS.some((r) => r.name === settings.radio) ? settings.radio : settings.radio ? 'own' : RADIOS[0].name);
   fill($('radio'), [...RADIOS.map((r) => [r.name, r.name]), ['own', t.otherRadio]], chosen);
   $('level').setAttribute('aria-label', t.level);
+  for (const line of lines) show(line);
+  showLogbook();
   showListening();
   showHeader();
 }
@@ -170,14 +176,21 @@ function addLine(result) {
   // Morse is slow: a message arrives in pieces, and they belong on one line.
   if (result.morse && last?.morse && last.frequency === settings.frequency && last.text.length < 400 && sameMessage(last.morse, result.morse)) {
     Object.assign(last, { text: `${last.text} ${result.text}`, wpm: result.wpm, morse: result.morse, unsure: last.unsure || result.unsure });
-    return show(last);
+    last.end = new Date();
+    last.station = stations.add(last) ?? last.station;
+    show(last);
+    return showStations();
   }
-  const line = { ...result, at: new Date(), frequency: settings.frequency };
+  const { voice, ...rest } = result; // the voice is compared and then forgotten
+  const line = { ...rest, at: new Date(), to: settings.to, frequency: settings.frequency };
+  line.station = stations.add(result, logbook.calls);
   lines.push(line);
   show(line);
+  showStations();
 }
 /** Draws a line, or draws it again in the same place. */
 function show(line) {
+  if (line.row?.querySelector('form')) { line.stale = true; return; } // it is being corrected
   const part = (className, text, lang) => {
     const p = document.createElement('p');
     p.className = className; p.textContent = text;
@@ -186,10 +199,15 @@ function show(line) {
   };
   const row = document.createElement('li'), when = document.createElement('div'), body = document.createElement('div');
   row.className = 'line'; when.className = 'when'; body.className = 'body';
+  line.who = document.createElement('button');
+  line.who.className = 'who';
+  line.who.onclick = () => correct(line);
+  nameLine(line);
+  body.append(line.who);
   when.textContent = clock(line.at);
   if (line.frequency) { const b = document.createElement('b'); b.textContent = line.frequency; when.append(b); }
   if (line.wpm) body.append(part('heard', say(t.morse, { wpm: line.wpm })), part('read', line.text));
-  else if (line.translation) body.append(part('heard', `${name(line.from)}: ${line.text}`, line.from), part('read', line.translation, settings.to));
+  else if (line.translation) body.append(part('heard', `${name(line.from)}: ${line.text}`, line.from), part('read', line.translation, line.to));
   else body.append(part('read', line.text, line.from));
   const note = { 'no-translation': t.noTranslation, 'translation-failed': t.failed }[line.problem] ?? (line.unsure && t.unsure);
   if (note) body.append(part('mark', note));
@@ -201,11 +219,98 @@ function show(line) {
   line.row = row;
   if (atEnd) feed.scrollTop = feed.scrollHeight;
 }
+
+// ---- Who is speaking ----
+/** A call sign that is heard later also changes the earlier lines of the same station. */
+function showStations() {
+  for (const line of lines) nameLine(line);
+  showLogbook();
+}
+function nameLine(line) {
+  const { station, who } = line;
+  const text = station?.call ? `${station.call}${station.sure ? '' : '?'}` : station ? say(t.station, { n: station.number }) : t.unknownStation;
+  if (who.textContent === text) return;
+  who.textContent = text;
+  who.classList.toggle('named', Boolean(station?.call));
+  who.title = station?.call && !station.sure ? `${t.notSure} ${t.correct}` : t.correct;
+}
+function correct(line) {
+  const form = $('correct').content.cloneNode(true).querySelector('form'), { who } = line;
+  const input = form.querySelector('input[name=call]'), all = form.querySelector('input[name=all]');
+  for (const node of form.querySelectorAll('[data-t]')) node.textContent = t[node.dataset.t];
+  input.value = line.station?.call ?? '';
+  all.closest('label').hidden = !line.station;
+  const close = () => {
+    form.replaceWith(line.who);
+    if (line.stale) { line.stale = false; show(line); }
+    line.who.focus();
+  };
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const call = input.value.trim().toUpperCase();
+    if (line.station && all.checked) stations.rename(line.station, call);
+    else line.station = call ? stations.find(call) ?? stations.create(call) : null;
+    close();
+    showStations();
+  };
+  form.querySelector('[type=button]').onclick = close;
+  form.onkeydown = (event) => { if (event.key === 'Escape') close(); };
+  who.replaceWith(form);
+  input.select();
+}
+
+// ---- Logbook ----
+let entries = [];
+function showLogbook() {
+  entries = logbook.update(lines);
+  const open = !$('logbook').hidden;
+  $('show-log').textContent = open ? t.live : t.logbook;
+  $('log-empty').hidden = entries.length > 0;
+  $('log-full').hidden = !entries.length;
+  $('clear-log').textContent = t.clearLogbook;
+  delete $('clear-log').dataset.sure;
+  if (!open) return;
+  const lang = document.documentElement.lang, date = new Intl.DateTimeFormat(lang, { dateStyle: 'medium' });
+  $('entries').replaceChildren(...entries.toReversed().map((entry) => {
+    const row = document.createElement('tr');
+    const cell = (text, tag = 'td') => { const c = document.createElement(tag); c.textContent = text; row.append(c); return c; };
+    cell(named(entry), 'th').scope = 'row';
+    const from = clock(new Date(entry.from)).slice(0, 5), to = clock(new Date(entry.to)).slice(0, 5);
+    cell(`${date.format(entry.from)}, ${from === to ? from : `${from}–${to}`}`);
+    cell(entry.mhz);
+    cell(entry.mode === 'morse' ? t.morseMode : name(entry.language));
+    cell(entry.lines.toLocaleString(lang));
+    const button = document.createElement('button');
+    button.className = 'remove'; button.textContent = '×';
+    button.title = say(t.remove, { call: entry.call });
+    button.setAttribute('aria-label', button.title);
+    button.onclick = () => { logbook.remove(entry); showLogbook(); ($('entries').querySelector('button') ?? $('show-log')).focus(); };
+    cell('').append(button);
+    return row;
+  }));
+}
+$('show-log').onclick = () => {
+  const open = $('logbook').hidden;
+  $('logbook').hidden = !open; $('feed').hidden = open;
+  showLogbook();
+  if (!open) $('feed').scrollTop = $('feed').scrollHeight;
+};
+$('save-log').onclick = async () => {
+  if (await api.save(csv(entries), `logbook-${day(new Date())}.csv`)) flash(t.saved);
+};
+$('clear-log').onclick = () => {
+  const button = $('clear-log');
+  if (!button.dataset.sure) { button.dataset.sure = 'asked'; button.textContent = t.clearSure; return; }
+  logbook.clear(lines);
+  showLogbook();
+};
+$('clear-log').onblur = () => { delete $('clear-log').dataset.sure; $('clear-log').textContent = t.clearLogbook; };
+
 const clock = (date) => date.toLocaleTimeString('en-GB');
-$('clear').onclick = () => { lines.length = 0; $('lines').replaceChildren(); $('empty').hidden = false; };
+const day = (d) => d.toLocaleDateString('sv');
+$('clear').onclick = () => { logbook.keep(lines); lines.length = 0; $('lines').replaceChildren(); $('empty').hidden = false; };
 $('save').onclick = async () => {
-  const day = (d) => d.toLocaleDateString('sv');
-  const text = lines.map((l) => [`${day(l.at)} ${clock(l.at)}`, l.frequency && `${l.frequency} MHz`, l.from, l.text, l.translation].map((v) => v || '-').join('\t')).join('\r\n');
+  const text = lines.map((l) => [`${day(l.at)} ${clock(l.at)}`, l.frequency && `${l.frequency} MHz`, l.station?.call && `${l.station.call}${l.station.sure ? '' : '?'}`, l.from, l.text, l.translation].map((v) => v || '-').join('\t')).join('\r\n');
   if (await api.save(`${settings.radio}\r\n${text}\r\n`, `radio-log-${day(new Date())}.txt`)) flash(t.saved);
 };
 
@@ -222,7 +327,7 @@ function hear(samples, span) {
       const result = code ? { text: code.text, wpm: code.wpm, unsure: code.unsure, morse: { ...span, tone: code.tone, unit: code.unit }, from: 'morse', translation: '' } : await api.hear(samples, options);
       if (result) addLine(result);
       return Boolean(result);
-    } catch {
+    } catch (error) { console.error(error);
       problem(t.engine);
       await stop();
       return false;

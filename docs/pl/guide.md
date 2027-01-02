@@ -27,6 +27,12 @@ Nie masz radia pod ręką? Odtwórz z telefonu nagranie głosu lub Morse'a obok 
 - **USB:** radio z własnym dźwiękiem USB albo interfejs, na przykład Digirig lub SignaLink.
 - **Kabel do programowania:** nie przenosi dźwięku, więc aplikacja nie może przez niego słuchać.
 
+## Znaki i dziennik stacji
+
+Każda linia zaczyna się od znaku stacji albo od **Stacja 1**, dopóki aplikacja go nie usłyszy. Gdy stacja poda znak, zmieniają się też jej wcześniejsze linie. Znak zapytania oznacza, że aplikacja nie ma pewności. Naciśnij znak, aby go poprawić.
+
+**Dziennik stacji** sam zbiera stacje, z godziną i częstotliwością, i przechowuje je, dopóki ich nie usuniesz. **Zapisz dziennik** tworzy plik dla Excela.
+
 ## Widok zaawansowany
 
 ![Widok zaawansowany](images/advanced.webp)
@@ -38,7 +44,7 @@ Nie masz radia pod ręką? Odtwórz z telefonu nagranie głosu lub Morse'a obok 
 - **Język mówiony**: automatycznie albo język, którego się spodziewasz. Wybierz grecki, jeśli usłyszysz tylko grecki
 - **Częstotliwość (MHz)**: zapisywana obok każdej nowej linii
 - **Przetłumacz nagranie**: otwiera plik dźwiękowy, na przykład WAV lub MP3
-- **Zapisz dziennik**: zapisuje wszystkie linie w pliku tekstowym
+- **Zapisz tekst**: zapisuje wszystkie linie w pliku tekstowym
 - **Wyczyść linie**: czyści ekran
 
 ## Problemy
@@ -53,6 +59,6 @@ Nie masz radia pod ręką? Odtwórz z telefonu nagranie głosu lub Morse'a obok 
 
 Dźwięk, tekst i tłumaczenia zostają na twoim komputerze. Aplikacja blokuje własne połączenie z internetem i otwiera je tylko po to, by pobrać języki oraz, gdy naciśniesz **Szukaj aktualizacji** w **Ustawienia**, by poszukać nowszej wersji.
 
-Aplikacja nigdy nie zapisuje dźwięku. Tekst zapisuje tylko wtedy, gdy naciśniesz **Zapisz dziennik**.
+Aplikacja nigdy nie zapisuje dźwięku. Tekst zapisuje tylko wtedy, gdy naciśniesz **Zapisz tekst**. Tylko dziennik stacji zapisuje się sam, na tym komputerze, dopóki go nie usuniesz.
 
 Aby usunąć wszystko, odinstaluj aplikację i skasuj folder `%APPDATA%\Radio Translator`.

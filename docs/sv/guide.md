@@ -27,6 +27,12 @@ Ingen radio till hands? Spela upp en inspelning av en röst eller av morse från
 - **USB:** en radio med eget USB-ljud, eller ett gränssnitt som Digirig eller SignaLink.
 - **Programmeringskabel:** den överför inget ljud, så appen kan inte lyssna genom den.
 
+## Anropssignaler och loggbok
+
+Varje rad börjar med stationens anropssignal, eller med **Station 1** så länge appen inte har hört den. När stationen säger den ändras även dess tidigare rader. Ett frågetecken betyder att appen inte är säker. Tryck på en anropssignal för att rätta den.
+
+**Loggbok** samlar stationerna av sig själv, med tid och frekvens, och behåller dem tills du raderar dem. **Spara loggbok** skapar en fil för Excel.
+
 ## Avancerad vy
 
 ![Avancerad vy](images/advanced.webp)
@@ -38,7 +44,7 @@ Ingen radio till hands? Spela upp en inspelning av en röst eller av morse från
 - **Talat språk**: automatiskt, eller språket du väntar dig. Välj grekiska om du bara kommer att höra grekiska
 - **Frekvens (MHz)**: skrivs bredvid varje ny rad
 - **Översätt en inspelning**: öppnar en ljudfil, till exempel WAV eller MP3
-- **Spara logg**: sparar alla rader i en textfil
+- **Spara text**: sparar alla rader i en textfil
 - **Rensa rader**: tömmer skärmen
 
 ## Problem
@@ -53,6 +59,6 @@ Ingen radio till hands? Spela upp en inspelning av en röst eller av morse från
 
 Ljud, text och översättningar stannar på din dator. Appen spärrar sin egen internetanslutning och öppnar den bara för att ladda ner språken och, när du trycker på **Sök efter uppdateringar** i **Inställningar**, för att leta efter en nyare version.
 
-Appen sparar aldrig ljud. Den sparar text bara när du trycker på **Spara logg**.
+Appen sparar aldrig ljud. Den sparar text bara när du trycker på **Spara text**. Bara loggboken sparas av sig själv, på den här datorn, tills du raderar den.
 
 För att ta bort allt avinstallerar du appen och raderar mappen `%APPDATA%\Radio Translator`.

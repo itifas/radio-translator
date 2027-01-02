@@ -27,6 +27,12 @@ Nimate radia pri roki? Poleg računalnika s telefona predvajajte posnetek glasu 
 - **USB:** radio z lastnim zvokom USB ali vmesnik, kot sta Digirig ali SignaLink.
 - **Programirni kabel:** ne prenaša zvoka, zato aplikacija prek njega ne more poslušati.
 
+## Klicni znaki in dnevnik postaj
+
+Vsaka vrstica se začne s klicnim znakom postaje ali z **Postaja 1**, dokler ga aplikacija ne sliši. Ko ga postaja pove, se spremenijo tudi njene prejšnje vrstice. Vprašaj pomeni, da aplikacija ni prepričana. Pritisnite klicni znak, da ga popravite.
+
+**Dnevnik postaj** sam zbira postaje, s časom in frekvenco, in jih hrani, dokler jih ne izbrišete. **Shrani dnevnik** ustvari datoteko za Excel.
+
 ## Napredni pogled
 
 ![Napredni pogled](images/advanced.webp)
@@ -38,7 +44,7 @@ Nimate radia pri roki? Poleg računalnika s telefona predvajajte posnetek glasu 
 - **Govorjeni jezik**: samodejno ali jezik, ki ga pričakujete. Izberite grščino, če boste slišali samo grščino
 - **Frekvenca (MHz)**: zapiše se ob vsaki novi vrstici
 - **Prevedi posnetek**: odpre zvočno datoteko, na primer WAV ali MP3
-- **Shrani dnevnik**: shrani vse vrstice v besedilno datoteko
+- **Shrani besedilo**: shrani vse vrstice v besedilno datoteko
 - **Počisti vrstice**: izprazni zaslon
 
 ## Težave
@@ -53,6 +59,6 @@ Nimate radia pri roki? Poleg računalnika s telefona predvajajte posnetek glasu 
 
 Zvok, besedilo in prevodi ostanejo na vašem računalniku. Aplikacija blokira lastno internetno povezavo in jo odpre samo za prenos jezikov ter, ko v **Nastavitve** pritisnete **Poišči posodobitve**, za iskanje novejše različice.
 
-Aplikacija nikoli ne shranjuje zvoka. Besedilo shrani samo, ko pritisnete **Shrani dnevnik**.
+Aplikacija nikoli ne shranjuje zvoka. Besedilo shrani samo, ko pritisnete **Shrani besedilo**. Samo dnevnik postaj se shranjuje sam, v tem računalniku, dokler ga ne izbrišete.
 
 Če želite odstraniti vse, odstranite aplikacijo in izbrišite mapo `%APPDATA%\Radio Translator`.

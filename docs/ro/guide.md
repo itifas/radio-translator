@@ -27,6 +27,12 @@ Nu ai un radio la îndemână? Redă de pe telefon o înregistrare cu voce sau M
 - **USB:** un radio cu sunet USB propriu sau o interfață precum Digirig ori SignaLink.
 - **Cablu de programare:** nu transportă sunet, deci aplicația nu poate asculta prin el.
 
+## Indicative și jurnal de stație
+
+Fiecare rând începe cu indicativul stației sau cu **Stația 1** cât timp aplicația nu l-a auzit. Când stația îl spune, se schimbă și rândurile ei anterioare. Un semn de întrebare înseamnă că aplicația nu este sigură. Apasă pe un indicativ ca să îl corectezi.
+
+**Jurnal de stație** adună singur stațiile, cu ora și frecvența, și le păstrează până le ștergi. **Salvează jurnalul** creează un fișier pentru Excel.
+
 ## Vizualizare avansată
 
 ![Vizualizare avansată](images/advanced.webp)
@@ -38,7 +44,7 @@ Nu ai un radio la îndemână? Redă de pe telefon o înregistrare cu voce sau M
 - **Limba vorbită**: automat sau limba la care te aștepți. Alege greaca dacă vei auzi doar greacă
 - **Frecvență (MHz)**: scrisă lângă fiecare rând nou
 - **Tradu o înregistrare**: deschide un fișier audio, de exemplu WAV sau MP3
-- **Salvează jurnalul**: salvează toate rândurile într-un fișier text
+- **Salvează textul**: salvează toate rândurile într-un fișier text
 - **Șterge rândurile**: golește ecranul
 
 ## Probleme
@@ -53,6 +59,6 @@ Nu ai un radio la îndemână? Redă de pe telefon o înregistrare cu voce sau M
 
 Sunetul, textul și traducerile rămân pe calculatorul tău. Aplicația își blochează propria conexiune la internet și o deschide doar pentru a descărca limbile și, când apeși **Caută actualizări** în **Setări**, pentru a căuta o versiune mai nouă.
 
-Aplicația nu salvează niciodată sunet. Salvează text doar când apeși **Salvează jurnalul**.
+Aplicația nu salvează niciodată sunet. Salvează text doar când apeși **Salvează textul**. Doar jurnalul de stație se păstrează singur, pe acest computer, până îl ștergi.
 
 Ca să elimini totul, dezinstalează aplicația și șterge dosarul `%APPDATA%\Radio Translator`.

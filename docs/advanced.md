@@ -11,10 +11,10 @@ Press **Advanced** at the top right. Your choice is remembered.
 | Sensitivity | Higher catches weaker speech, and more noise. The thin line in the display shows where speech starts to count |
 | Voice filter | Removes hum and hiss outside the voice |
 | Spoken language | Leave it on automatic, or choose the language you expect |
-| Frequency | Written next to each new line, and in the log |
+| Frequency | Written next to each new line, and in the [logbook](logbook.md) |
 | Translate a recording | Opens a sound file, such as WAV or MP3 |
-| Save log | Saves every line to a text file, with time, frequency, original and translation |
-| Clear lines | Empties the screen |
+| Save text | Saves every line to a text file, with time, frequency, call sign, original and translation |
+| Clear lines | Empties the screen. The logbook stays |
 
 ## Tips
 

@@ -50,6 +50,11 @@ const catalog = {
     sha256: '9ebcb7a6e2717f685111d515e39e872bc54e9c2bd45c2b16a52e8b619b9cafb3',
     files: ['cohere-encoder.int8.onnx', 'cohere-decoder.int8.onnx', 'tokens.txt'],
   },
+  voice: {
+    url: 'https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx',
+    download: 28281165,
+    sha256: '53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b',
+  },
   pairs: Object.fromEntries(Object.entries(pairs).sort()),
 };
 await writeFile(new URL('../src/engine/catalog.json', import.meta.url), `${JSON.stringify(catalog, null, 1)}\n`);

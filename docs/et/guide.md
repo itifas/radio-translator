@@ -27,6 +27,12 @@ Raadiot pole käepärast? Mängi telefonist arvuti kõrval hääle või morse sa
 - **USB:** raadio, millel on oma USB-heli, või liides nagu Digirig või SignaLink.
 - **Programmeerimiskaabel:** see ei kanna heli, seega ei saa rakendus selle kaudu kuulata.
 
+## Kutsungid ja logiraamat
+
+Iga rida algab jaama kutsungiga või tekstiga **Jaam 1**, kuni rakendus pole kutsungit kuulnud. Kui jaam selle ütleb, muutuvad ka tema varasemad read. Küsimärk tähendab, et rakendus pole kindel. Parandamiseks vajuta kutsungile.
+
+**Logiraamat** kogub jaamad ise, koos aja ja sagedusega, ja hoiab neid, kuni need kustutad. **Salvesta logiraamat** loob faili Exceli jaoks.
+
 ## Täpsem vaade
 
 ![Täpsem vaade](images/advanced.webp)
@@ -38,7 +44,7 @@ Raadiot pole käepärast? Mängi telefonist arvuti kõrval hääle või morse sa
 - **Kõneldav keel**: automaatne või keel, mida ootad. Vali kreeka keel, kui kuuled ainult kreeka keelt
 - **Sagedus (MHz)**: kirjutatakse iga uue rea kõrvale
 - **Tõlgi salvestis**: avab helifaili, näiteks WAV või MP3
-- **Salvesta logi**: salvestab kõik read tekstifaili
+- **Salvesta tekst**: salvestab kõik read tekstifaili
 - **Kustuta read**: tühjendab ekraani
 
 ## Probleemid
@@ -53,6 +59,6 @@ Raadiot pole käepärast? Mängi telefonist arvuti kõrval hääle või morse sa
 
 Heli, tekst ja tõlked jäävad sinu arvutisse. Rakendus blokeerib oma internetiühenduse ja avab selle ainult keelte allalaadimiseks ning, kui vajutad kohas **Sätted** nuppu **Otsi värskendusi**, uuema versiooni otsimiseks.
 
-Rakendus ei salvesta kunagi heli. Teksti salvestab see ainult siis, kui vajutad **Salvesta logi**.
+Rakendus ei salvesta kunagi heli. Teksti salvestab see ainult siis, kui vajutad **Salvesta tekst**. Ainult logiraamat salvestub ise, selles arvutis, kuni selle kustutad.
 
 Kõige eemaldamiseks desinstalli rakendus ja kustuta kaust `%APPDATA%\Radio Translator`.

@@ -27,6 +27,12 @@ Geen radio bij de hand? Speel naast de computer een opname van een stem of van m
 - **USB:** een radio met eigen USB-audio, of een interface zoals Digirig of SignaLink.
 - **Programmeerkabel:** die geeft geen geluid door, dus de app kan er niet mee luisteren.
 
+## Roepnamen en logboek
+
+Elke regel begint met de roepnaam van het station, of met **Station 1** zolang de app die niet heeft gehoord. Zodra het station die noemt, veranderen ook de eerdere regels. Een vraagteken betekent dat de app niet zeker is. Druk op een roepnaam om die te verbeteren.
+
+Het **Logboek** verzamelt de stations vanzelf, met tijd en frequentie, en bewaart ze tot je ze wist. **Logboek opslaan** maakt een bestand voor Excel.
+
 ## Uitgebreide weergave
 
 ![Uitgebreide weergave](images/advanced.webp)
@@ -38,7 +44,7 @@ Geen radio bij de hand? Speel naast de computer een opname van een stem of van m
 - **Gesproken taal**: automatisch, of de taal die je verwacht. Kies Grieks als je alleen Grieks zult horen
 - **Frequentie (MHz)**: komt naast elke nieuwe regel te staan
 - **Opname vertalen**: opent een geluidsbestand, zoals WAV of MP3
-- **Logboek opslaan**: bewaart alle regels in een tekstbestand
+- **Tekst opslaan**: bewaart alle regels in een tekstbestand
 - **Regels wissen**: maakt het scherm leeg
 
 ## Problemen
@@ -53,6 +59,6 @@ Geen radio bij de hand? Speel naast de computer een opname van een stem of van m
 
 Geluid, tekst en vertalingen blijven op je computer. De app blokkeert zijn eigen internetverbinding en opent die alleen om de talen te downloaden en, als je in **Instellingen** op **Zoeken naar updates** drukt, om een nieuwere versie te zoeken.
 
-De app bewaart nooit geluid. Tekst bewaart hij alleen als je op **Logboek opslaan** drukt.
+De app bewaart nooit geluid. Tekst bewaart hij alleen als je op **Tekst opslaan** drukt. Alleen het logboek wordt vanzelf bewaard, op deze computer, tot je het wist.
 
 Om alles te verwijderen, verwijder je de app en daarna de map `%APPDATA%\Radio Translator`.

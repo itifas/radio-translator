@@ -1,7 +1,7 @@
 {
   "name": "radio-translator",
   "productName": "Radio Translator",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "homepage": "https://github.com/itifas/radio-translator",
   "description": "Put your radio next to your computer and read it in your own language.",

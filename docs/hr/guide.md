@@ -27,6 +27,12 @@ Nemate radio pri ruci? Pokraj računala s telefona pustite snimku glasa ili Mors
 - **USB:** radio s vlastitim USB zvukom ili sučelje poput Digiriga ili SignaLinka.
 - **Programatorski kabel:** ne prenosi zvuk pa aplikacija ne može slušati preko njega.
 
+## Pozivne oznake i dnevnik postaja
+
+Svaki redak počinje pozivnom oznakom postaje ili s **Postaja 1** dok je aplikacija ne čuje. Kad je postaja kaže, mijenjaju se i njezini raniji retci. Upitnik znači da aplikacija nije sigurna. Pritisnite pozivnu oznaku da je ispravite.
+
+**Dnevnik postaja** sam skuplja postaje, s vremenom i frekvencijom, i čuva ih dok ih ne izbrišete. **Spremi dnevnik** stvara datoteku za Excel.
+
 ## Napredni prikaz
 
 ![Napredni prikaz](images/advanced.webp)
@@ -38,7 +44,7 @@ Nemate radio pri ruci? Pokraj računala s telefona pustite snimku glasa ili Mors
 - **Govorni jezik**: automatski ili jezik koji očekujete. Odaberite grčki ako ćete čuti samo grčki
 - **Frekvencija (MHz)**: zapisuje se pokraj svakog novog retka
 - **Prevedi snimku**: otvara zvučnu datoteku, primjerice WAV ili MP3
-- **Spremi zapisnik**: sprema sve retke u tekstnu datoteku
+- **Spremi tekst**: sprema sve retke u tekstnu datoteku
 - **Očisti retke**: prazni zaslon
 
 ## Problemi
@@ -53,6 +59,6 @@ Nemate radio pri ruci? Pokraj računala s telefona pustite snimku glasa ili Mors
 
 Zvuk, tekst i prijevodi ostaju na vašem računalu. Aplikacija blokira vlastitu internetsku vezu i otvara je samo za preuzimanje jezika te, kad u **Postavke** pritisnete **Potraži ažuriranja**, za traženje novije verzije.
 
-Aplikacija nikada ne sprema zvuk. Tekst sprema samo kad pritisnete **Spremi zapisnik**.
+Aplikacija nikada ne sprema zvuk. Tekst sprema samo kad pritisnete **Spremi tekst**. Samo se dnevnik postaja sprema sam, na ovom računalu, dok ga ne izbrišete.
 
 Da biste uklonili sve, deinstalirajte aplikaciju i izbrišite mapu `%APPDATA%\Radio Translator`.
