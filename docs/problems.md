@@ -8,6 +8,10 @@ The app is not signed yet, so Windows does not know it. Choose **More info**, th
 
 Check your internet connection and free disk space, then press the button again. It continues where it stopped.
 
+## The app does not find a new version
+
+After a release is published, GitHub needs about 15 minutes to build and test its installer. Until then the app cannot offer it. Try **Check for updates** again later.
+
 ## The app cannot use the microphone
 
 In Windows, open **Settings**, **Privacy and security**, **Microphone**, and allow desktop apps to use it.

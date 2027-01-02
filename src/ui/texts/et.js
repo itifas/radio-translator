@@ -79,6 +79,7 @@ export default {
   findUpdate: "Otsi värskendusi",
   finding: "Otsib uuemat versiooni",
   newest: "Sul on uusim versioon. Rakendus on jälle võrguühenduseta.",
+  preparing: "Versiooni {v} valmistatakse GitHubis ette. Proovi uuesti umbes 15 minuti pärast.",
   found: "Versioon {v} on valmis, {size}. Sinu sätted ja keeled jäävad alles.",
   installUpdate: "Värskenda kohe",
   installing: "Paigaldamine algab. Rakendus sulgub ja avaneb uuesti.",

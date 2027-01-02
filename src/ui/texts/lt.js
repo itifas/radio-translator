@@ -79,6 +79,7 @@ export default {
   findUpdate: "Ieškoti naujinimų",
   finding: "Ieško naujesnės versijos",
   newest: "Turi naujausią versiją. Programėlė vėl neprisijungusi.",
+  preparing: "Versija {v} ruošiama „GitHub“. Bandykite dar kartą maždaug po 15 minučių.",
   found: "Versija {v} paruošta, {size}. Tavo nustatymai ir kalbos išliks.",
   installUpdate: "Naujinti dabar",
   installing: "Pradedamas diegimas. Programėlė užsidarys ir vėl atsivers.",

@@ -124,7 +124,10 @@ $('update').onclick = async () => {
     if (!found) {
       sayUpdate(t.finding);
       found = await api.findUpdate();
-      sayUpdate(found ? say(t.found, { v: found.version, size: megabytes(found.size) }) : t.newest, found ? t.installUpdate : t.findUpdate);
+      if (found?.preparing) {
+        sayUpdate(say(t.preparing, { v: found.version }), t.findUpdate);
+        found = undefined;
+      } else sayUpdate(found ? say(t.found, { v: found.version, size: megabytes(found.size) }) : t.newest, found ? t.installUpdate : t.findUpdate);
     } else {
       $('download').hidden = false;
       await api.installUpdate();

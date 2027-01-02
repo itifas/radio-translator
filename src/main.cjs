@@ -77,8 +77,9 @@ const handlers = {
   },
   openPage: () => shell.openExternal(PAGE),
   async findUpdate() {
-    update = await goOnline((fetch) => findUpdate(fetch, app.getVersion()));
-    return update && { version: update.version, size: update.size };
+    const found = await goOnline((fetch) => findUpdate(fetch, app.getVersion()));
+    update = found?.preparing ? undefined : found;
+    return found && { version: found.version, size: found.size, preparing: found.preparing };
   },
   async installUpdate() {
     if (!update) throw new Error('no update');

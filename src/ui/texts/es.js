@@ -79,6 +79,7 @@ export default {
   findUpdate: "Buscar actualizaciones",
   finding: "Buscando una versión más nueva",
   newest: "Tienes la versión más nueva. La aplicación vuelve a estar sin conexión.",
+  preparing: "La versión {v} se está preparando en GitHub. Inténtalo de nuevo en unos 15 minutos.",
   found: "La versión {v} está lista, {size}. Tus ajustes e idiomas se conservan.",
   installUpdate: "Actualizar ahora",
   installing: "Empieza la instalación. La aplicación se cerrará y se abrirá de nuevo.",

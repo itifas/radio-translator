@@ -79,6 +79,7 @@ export default {
   findUpdate: "Potraži ažuriranja",
   finding: "Traži noviju verziju",
   newest: "Imate najnoviju verziju. Aplikacija je opet izvan mreže.",
+  preparing: "Verzija {v} priprema se na GitHubu. Pokušajte ponovno za otprilike 15 minuta.",
   found: "Verzija {v} je spremna, {size}. Vaše postavke i jezici ostaju.",
   installUpdate: "Ažuriraj sada",
   installing: "Pokreće se instalacija. Aplikacija će se zatvoriti i ponovno otvoriti.",

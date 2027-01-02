@@ -27,6 +27,13 @@ test('the newest complete release is offered, and nothing older', async () => {
   assert.equal(await findUpdate(github(release('0.3.0', { file: { browser_download_url: 'https://example.com/a.exe' } })), '0.2.0'), null);
   await assert.rejects(findUpdate(async () => new Response('', { status: 404 }), '0.2.0'));
 });
+test('a release without its installer is being prepared, but not for ever', async () => {
+  const empty = (minutes) => ({ draft: false, tag_name: 'v0.4.0', published_at: new Date(Date.now() - minutes * 60_000).toISOString(), assets: [] });
+  assert.deepEqual(await findUpdate(github(empty(3), release('0.2.0')), '0.2.0'), { version: '0.4.0', preparing: true });
+  assert.equal((await findUpdate(github(empty(3), release('0.3.0')), '0.2.0')).version, '0.3.0');
+  assert.equal(await findUpdate(github(empty(300)), '0.2.0'), null);
+  assert.equal(await findUpdate(github(empty(3)), '0.4.0'), null);
+});
 test('only the published file is kept', async () => {
   const folder = path.join(mkdtempSync(path.join(tmpdir(), 'update-')), 'download');
   try {

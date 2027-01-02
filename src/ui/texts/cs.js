@@ -79,6 +79,7 @@ export default {
   findUpdate: "Hledat aktualizace",
   finding: "Hledá novější verzi",
   newest: "Máte nejnovější verzi. Aplikace je opět offline.",
+  preparing: "Verze {v} se na GitHubu připravuje. Zkuste to znovu asi za 15 minut.",
   found: "Verze {v} je připravena, {size}. Vaše nastavení a jazyky zůstanou.",
   installUpdate: "Aktualizovat",
   installing: "Spouští se instalace. Aplikace se zavře a znovu otevře.",

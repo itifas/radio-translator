@@ -79,6 +79,7 @@ export default {
   findUpdate: "Etsi päivityksiä",
   finding: "Etsitään uudempaa versiota",
   newest: "Sinulla on uusin versio. Sovellus on taas offline-tilassa.",
+  preparing: "Versiota {v} valmistellaan GitHubissa. Yritä uudelleen noin 15 minuutin kuluttua.",
   found: "Versio {v} on valmis, {size}. Asetuksesi ja kielesi säilyvät.",
   installUpdate: "Päivitä nyt",
   installing: "Asennus käynnistyy. Sovellus sulkeutuu ja avautuu uudelleen.",

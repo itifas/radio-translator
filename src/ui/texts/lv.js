@@ -79,6 +79,7 @@ export default {
   findUpdate: "Meklēt atjauninājumus",
   finding: "Meklē jaunāku versiju",
   newest: "Tev ir jaunākā versija. Lietotne atkal ir bezsaistē.",
+  preparing: "Versija {v} tiek sagatavota vietnē GitHub. Mēģiniet vēlreiz pēc aptuveni 15 minūtēm.",
   found: "Versija {v} ir gatava, {size}. Tavi iestatījumi un valodas paliek.",
   installUpdate: "Atjaunināt tagad",
   installing: "Sākas uzstādīšana. Lietotne aizvērsies un atvērsies no jauna.",

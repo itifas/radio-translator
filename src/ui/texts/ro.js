@@ -79,6 +79,7 @@ export default {
   findUpdate: "Caută actualizări",
   finding: "Caută o versiune mai nouă",
   newest: "Ai cea mai nouă versiune. Aplicația este din nou offline.",
+  preparing: "Versiunea {v} se pregătește pe GitHub. Încearcă din nou peste aproximativ 15 minute.",
   found: "Versiunea {v} este gata, {size}. Setările și limbile tale rămân.",
   installUpdate: "Actualizează acum",
   installing: "Pornește instalarea. Aplicația se va închide și se va deschide din nou.",

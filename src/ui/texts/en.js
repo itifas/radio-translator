@@ -79,6 +79,7 @@ export default {
   findUpdate: "Check for updates",
   finding: "Looking for a newer version",
   newest: "You have the newest version. The app is offline again.",
+  preparing: "Version {v} is being prepared on GitHub. Try again in about 15 minutes.",
   found: "Version {v} is ready to install, {size}. Your settings and languages stay.",
   installUpdate: "Update now",
   installing: "Starting the installer. The app will close and open again.",

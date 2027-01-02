@@ -79,6 +79,7 @@ export default {
   findUpdate: "Zoeken naar updates",
   finding: "Zoekt naar een nieuwere versie",
   newest: "Je hebt de nieuwste versie. De app is weer offline.",
+  preparing: "Versie {v} wordt op GitHub klaargemaakt. Probeer het over ongeveer 15 minuten opnieuw.",
   found: "Versie {v} staat klaar, {size}. Je instellingen en talen blijven.",
   installUpdate: "Nu bijwerken",
   installing: "De installatie start. De app sluit en opent opnieuw.",

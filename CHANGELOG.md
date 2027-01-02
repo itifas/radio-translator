@@ -4,6 +4,10 @@ Every version is also on the [Releases page](https://github.com/itifas/radio-tra
 
 Versions that start with 0 are early ones. Version 1.0 comes after tests with real radios.
 
+## Next version
+
+- **Check for updates** says when a new version is still being prepared, instead of "You have the newest version".
+
 ## 0.4.0, 2027-01-02
 
 - Every line shows the call sign of the station that speaks, from voice and from Morse. Until it says one, it is **Station 1**, **Station 2** and so on. When it does, its earlier lines change too.

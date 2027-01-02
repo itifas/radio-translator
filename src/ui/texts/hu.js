@@ -79,6 +79,7 @@ export default {
   findUpdate: "Frissítések keresése",
   finding: "Újabb verzió keresése",
   newest: "A legújabb verziód van. Az alkalmazás újra offline.",
+  preparing: "A(z) {v} verzió készül a GitHubon. Próbáld újra körülbelül 15 perc múlva.",
   found: "A(z) {v} verzió készen áll, {size}. A beállításaid és a nyelveid megmaradnak.",
   installUpdate: "Frissítés most",
   installing: "Indul a telepítés. Az alkalmazás bezárul, majd újra megnyílik.",

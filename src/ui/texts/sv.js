@@ -79,6 +79,7 @@ export default {
   findUpdate: "Sök efter uppdateringar",
   finding: "Letar efter en nyare version",
   newest: "Du har den senaste versionen. Appen är offline igen.",
+  preparing: "Version {v} förbereds på GitHub. Försök igen om ungefär 15 minuter.",
   found: "Version {v} är redo, {size}. Dina inställningar och språk finns kvar.",
   installUpdate: "Uppdatera nu",
   installing: "Installationen startar. Appen stängs och öppnas igen.",

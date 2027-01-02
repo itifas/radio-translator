@@ -79,6 +79,7 @@ export default {
   findUpdate: "Poišči posodobitve",
   finding: "Išče novejšo različico",
   newest: "Imate najnovejšo različico. Aplikacija je spet brez povezave.",
+  preparing: "Različica {v} se pripravlja na GitHubu. Poskusite znova čez približno 15 minut.",
   found: "Različica {v} je pripravljena, {size}. Vaše nastavitve in jeziki ostanejo.",
   installUpdate: "Posodobi zdaj",
   installing: "Namestitev se začenja. Aplikacija se bo zaprla in znova odprla.",
