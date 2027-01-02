@@ -1,4 +1,4 @@
-// Finds call signs in what was heard, also when they are spelled: "Sierra Victor one Alpha Bravo Charlie".
+// Finds call signs in what was heard, also when they are spelled: "November zero Charlie Alpha Lima Lima".
 // Speech recognition joins, splits and bends these words, so they are compared by sound and not by letters.
 
 const SPELLING = {
@@ -73,7 +73,7 @@ function read(text) {
   const write = (c, cost) => { exact.set(sounds.length, [c, cost]); starts.add(sounds.length); sounds += '#'; };
   for (const { 0: token, index } of text.replace(/x[ -]ray/gi, 'xray ').matchAll(/[\p{L}\p{M}\p{N}\u02bc]+/gu)) {
     const word = { at: sounds.length, from: index, to: index + token.length };
-    // "SV1ABC", "4X" and "59" are written out. So is a lone capital, but "I" and "A" are mostly words.
+    // "N0CALL", "4X" and "59" are written out. So is a lone capital, but "I" and "A" are mostly words.
     if (THINGS.test(token)) {
       sounds += '|'; starts.add(sounds.length);
     } else if (CALL.test(token)) { // a whole call sign: nothing around it belongs to it
@@ -205,7 +205,7 @@ export function findCalls(text, language = 'en', known = []) {
   });
   const last = calls.at(-1);
   if (last && !calls.some((one) => one.own)) {
-    // "CQ, SV1ABC" and "G4FOC, 9A3DX": the one who calls comes last.
+    // "CQ, N0CALL" and "N0TEST, N0CALL": the one who calls comes last.
     if (cq || calls.some((one) => one.call !== last.call)) last.own = true;
   }
   return calls;

@@ -22,6 +22,12 @@ Aplikacja rozumie 25 języków mówionych i alfabet Morse'a. Wszystko działa na
 
 [Przewodnik](guide.md) objaśnia każdy ekran.
 
+## Znaki i dziennik stacji
+
+Każda linia zaczyna się od znaku stacji albo od **Stacja 1**, dopóki aplikacja go nie usłyszy. Gdy stacja poda znak, zmieniają się też jej wcześniejsze linie.
+
+**Dziennik stacji** sam zbiera stacje, z godziną i częstotliwością, i przechowuje je, dopóki ich nie usuniesz. **Zapisz dziennik** tworzy plik dla Excela.
+
 ## Jak to działa
 
 ![Jak to działa: Twoje radio → Mikrofon / Karta dźwiękowa → Wykrycie nadawania → Morse czy głos? → Odczytanie liter / Zapisanie słów, Tłumaczenie na twój język → Twój ekran](images/how-it-works.svg)

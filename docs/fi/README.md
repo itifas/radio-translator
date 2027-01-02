@@ -22,6 +22,12 @@ Sovellus ymmärtää 25 puhuttua kieltä ja morseaakkosia. Kaikki toimii omalla 
 
 [Opas](guide.md) selittää jokaisen näytön.
 
+## Kutsut ja lokikirja
+
+Jokainen rivi alkaa aseman kutsulla, tai tekstillä **Asema 1**, kunnes sovellus on kuullut kutsun. Kun asema sanoo sen, myös sen aiemmat rivit muuttuvat.
+
+**Lokikirja** kerää asemat itse, ajan ja taajuuden kanssa, ja säilyttää ne, kunnes poistat ne. **Tallenna lokikirja** luo tiedoston Exceliä varten.
+
 ## Näin se toimii
 
 ![Näin se toimii: Radiosi → Mikrofoni / Äänikortti → Lähetyksen löytäminen → Morse vai puhe? → Kirjainten lukeminen / Sanojen kirjoittaminen, Kääntäminen kielellesi → Näyttösi](images/how-it-works.svg)

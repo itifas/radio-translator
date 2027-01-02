@@ -22,6 +22,12 @@ Lietotne saprot 25 runātās valodas un Morzes kodu. Viss notiek tavā datorā: 
 
 [Ceļvedis](guide.md) izskaidro katru ekrānu.
 
+## Izsaukuma signāli un staciju žurnāls
+
+Katra rinda sākas ar stacijas izsaukuma signālu vai ar **Stacija 1**, kamēr lietotne to nav dzirdējusi. Kad stacija to nosauc, mainās arī tās agrākās rindas.
+
+**Staciju žurnāls** pats apkopo stacijas, ar laiku un frekvenci, un glabā tās, līdz jūs tās izdzēšat. **Saglabāt žurnālu** izveido failu programmai Excel.
+
 ## Kā tas darbojas
 
 ![Kā tas darbojas: Tavs radio → Mikrofons / Skaņas karte → Atrast pārraidi → Morze vai balss? → Nolasīt burtus / Pierakstīt vārdus, Pārtulkot tavā valodā → Tavs ekrāns](images/how-it-works.svg)

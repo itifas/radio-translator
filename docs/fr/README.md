@@ -22,6 +22,12 @@ L'application comprend 25 langues parlées et le code Morse. Tout fonctionne sur
 
 Le [guide](guide.md) explique chaque écran.
 
+## Indicatifs et carnet de trafic
+
+Chaque ligne commence par l’indicatif de la station, ou par **Station 1** tant que l’application ne l’a pas entendu. Dès que la station le donne, ses lignes précédentes changent aussi.
+
+Le **Carnet de trafic** rassemble tout seul les stations, avec l’heure et la fréquence, et les garde jusqu’à ce que vous les supprimiez. **Enregistrer le carnet** crée un fichier pour Excel.
+
 ## Comment ça marche
 
 ![Comment ça marche: Votre radio → Microphone / Carte son → Repérer l'émission → Morse ou voix ? → Lire les lettres / Écrire les paroles, Traduire dans votre langue → Votre écran](images/how-it-works.svg)

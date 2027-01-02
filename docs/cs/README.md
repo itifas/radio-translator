@@ -22,6 +22,12 @@ Aplikace rozumí 25 mluveným jazykům a Morseově abecedě. Vše běží na va�
 
 [Průvodce](guide.md) vysvětluje každou obrazovku.
 
+## Značky a staniční deník
+
+Každý řádek začíná značkou stanice, nebo **Stanice 1**, dokud ji aplikace neuslyší. Jakmile ji stanice řekne, změní se i její dřívější řádky.
+
+**Staniční deník** sbírá stanice sám, s časem a kmitočtem, a uchovává je, dokud je nesmažete. **Uložit deník** vytvoří soubor pro Excel.
+
 ## Jak to funguje
 
 ![Jak to funguje: Vaše rádio → Mikrofon / Zvuková karta → Nalezení vysílání → Morse nebo hlas? → Přečtení písmen / Zapsání slov, Překlad do vašeho jazyka → Vaše obrazovka](images/how-it-works.svg)

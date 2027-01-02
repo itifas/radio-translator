@@ -10,7 +10,7 @@ Put your radio next to your computer and read what it says, in your own language
 
 It understands 25 spoken languages and Morse code, writes the call sign of each station next to its words, and keeps a logbook by itself. Everything runs on your computer: no account, no subscription, no cloud, and your audio never leaves it.
 
-![The app after a Morse message and a Russian voice, translated into English](docs/images/simple.png)
+![The app after a Morse message and a German voice, translated into English. Each line has a call sign](docs/images/simple.png)
 
 > [!NOTE]
 > This is an early version for Windows 10 and 11. Expect mistakes, and please [report what you find](https://github.com/itifas/radio-translator/issues).

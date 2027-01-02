@@ -22,6 +22,12 @@ Aplikacija razume 25 govorjenih jezikov in Morsejevo abecedo. Vse deluje na vaš
 
 [Vodnik](guide.md) razloži vsak zaslon.
 
+## Klicni znaki in dnevnik postaj
+
+Vsaka vrstica se začne s klicnim znakom postaje ali z **Postaja 1**, dokler ga aplikacija ne sliši. Ko ga postaja pove, se spremenijo tudi njene prejšnje vrstice.
+
+**Dnevnik postaj** sam zbira postaje, s časom in frekvenco, in jih hrani, dokler jih ne izbrišete. **Shrani dnevnik** ustvari datoteko za Excel.
+
 ## Kako deluje
 
 ![Kako deluje: Vaše radio → Mikrofon / Zvočna kartica → Iskanje oddaje → Morse ali glas? → Branje črk / Zapis besed, Prevod v vaš jezik → Vaš zaslon](images/how-it-works.svg)

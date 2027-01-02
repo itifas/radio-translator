@@ -22,6 +22,12 @@ De app verstaat 25 gesproken talen en morsecode. Alles draait op je computer: ge
 
 De [handleiding](guide.md) legt elk scherm uit.
 
+## Roepnamen en logboek
+
+Elke regel begint met de roepnaam van het station, of met **Station 1** zolang de app die niet heeft gehoord. Zodra het station die noemt, veranderen ook de eerdere regels.
+
+Het **Logboek** verzamelt de stations vanzelf, met tijd en frequentie, en bewaart ze tot je ze wist. **Logboek opslaan** maakt een bestand voor Excel.
+
 ## Hoe het werkt
 
 ![Hoe het werkt: Je radio → Microfoon / Geluidskaart → Uitzending vinden → Morse of stem? → Letters lezen / Woorden opschrijven, Vertalen naar jouw taal → Je scherm](images/how-it-works.svg)

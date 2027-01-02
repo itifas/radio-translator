@@ -22,6 +22,12 @@ Die App versteht 25 gesprochene Sprachen und Morsecode. Alles läuft auf deinem 
 
 Die [Anleitung](guide.md) erklärt jede Ansicht.
 
+## Rufzeichen und Logbuch
+
+Jede Zeile beginnt mit dem Rufzeichen der Station, oder mit **Station 1**, solange die App es nicht gehört hat. Sobald die Station es nennt, ändern sich auch ihre früheren Zeilen.
+
+Das **Logbuch** sammelt die Stationen von selbst, mit Uhrzeit und Frequenz, und behält sie, bis du sie löschst. **Logbuch speichern** erstellt eine Datei für Excel.
+
 ## So funktioniert es
 
 ![So funktioniert es: Dein Funkgerät → Mikrofon / Soundkarte → Sendung erkennen → Morse oder Stimme? → Buchstaben lesen / Worte aufschreiben, In deine Sprache übersetzen → Dein Bildschirm](images/how-it-works.svg)

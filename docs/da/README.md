@@ -22,6 +22,12 @@ Appen forstår 25 talte sprog og morsekode. Alt kører på din computer: ingen k
 
 [Vejledningen](guide.md) forklarer hver skærm.
 
+## Kaldesignaler og logbog
+
+Hver linje begynder med stationens kaldesignal, eller med **Station 1**, så længe appen ikke har hørt det. Når stationen siger det, ændres dens tidligere linjer også.
+
+**Logbog** samler selv stationerne, med tid og frekvens, og beholder dem, til du sletter dem. **Gem logbog** laver en fil til Excel.
+
 ## Sådan virker det
 
 ![Sådan virker det: Din radio → Mikrofon / Lydkort → Find udsendelsen → Morse eller stemme? → Læs bogstaverne / Skriv ordene ned, Oversæt til dit sprog → Din skærm](images/how-it-works.svg)

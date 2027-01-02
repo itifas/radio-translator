@@ -22,6 +22,12 @@ Appen förstår 25 talade språk och morsekod. Allt körs på din dator: inget k
 
 [Guiden](guide.md) förklarar varje skärm.
 
+## Anropssignaler och loggbok
+
+Varje rad börjar med stationens anropssignal, eller med **Station 1** så länge appen inte har hört den. När stationen säger den ändras även dess tidigare rader.
+
+**Loggbok** samlar stationerna av sig själv, med tid och frekvens, och behåller dem tills du raderar dem. **Spara loggbok** skapar en fil för Excel.
+
 ## Så fungerar det
 
 ![Så fungerar det: Din radio → Mikrofon / Ljudkort → Hitta sändningen → Morse eller röst? → Läs bokstäverna / Skriv ner orden, Översätt till ditt språk → Din skärm](images/how-it-works.svg)

@@ -22,6 +22,12 @@ Az alkalmazás 25 beszélt nyelvet és a morzekódot érti. Minden a saját gép
 
 Az [útmutató](guide.md) minden képernyőt elmagyaráz.
 
+## Hívójelek és állomásnapló
+
+Minden sor az állomás hívójelével kezdődik, vagy ezzel: **1. állomás**, amíg az alkalmazás nem hallotta. Amint az állomás bemondja, a korábbi sorai is megváltoznak.
+
+Az **Állomásnapló** magától gyűjti az állomásokat, idővel és frekvenciával, és megőrzi őket, amíg nem törlöd. A **Napló mentése** gomb fájlt készít az Excelhez.
+
 ## Hogyan működik
 
 ![Hogyan működik: A rádiód → Mikrofon / Hangkártya → Az adás megkeresése → Morze vagy beszéd? → A betűk olvasása / A szavak leírása, Fordítás a nyelvedre → A képernyőd](images/how-it-works.svg)

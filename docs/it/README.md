@@ -22,6 +22,12 @@ Capisce 25 lingue parlate e il codice Morse. Tutto funziona sul tuo computer: ne
 
 La [guida](guide.md) spiega ogni schermata.
 
+## Nominativi e logbook
+
+Ogni riga inizia con il nominativo della stazione, o con **Stazione 1** finché l’app non lo ha sentito. Quando la stazione lo dice, cambiano anche le sue righe precedenti.
+
+Il **Logbook** raccoglie da solo le stazioni, con ora e frequenza, e le conserva finché non le elimini. **Salva logbook** crea un file per Excel.
+
 ## Come funziona
 
 ![Come funziona: La tua radio → Microfono / Scheda audio → Trova la trasmissione → Morse o voce? → Legge le lettere / Scrive le parole, Traduce nella tua lingua → Il tuo schermo](images/how-it-works.svg)

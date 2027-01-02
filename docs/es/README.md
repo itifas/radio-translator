@@ -22,6 +22,12 @@ Entiende 25 idiomas hablados y código Morse. Todo funciona en tu ordenador: sin
 
 La [guía](guide.md) explica cada pantalla.
 
+## Indicativos y libro de guardia
+
+Cada línea empieza con el indicativo de la estación, o con **Estación 1** mientras la aplicación no lo haya oído. Cuando la estación lo dice, cambian también sus líneas anteriores.
+
+El **Libro de guardia** reúne las estaciones solo, con hora y frecuencia, y las guarda hasta que las borres. **Guardar libro** crea un archivo para Excel.
+
 ## Cómo funciona
 
 ![Cómo funciona: Tu radio → Micrófono / Tarjeta de sonido → Encontrar la transmisión → ¿Morse o voz? → Leer las letras / Escribir las palabras, Traducir a tu idioma → Tu pantalla](images/how-it-works.svg)

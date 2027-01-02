@@ -22,6 +22,12 @@ Aplicația înțelege 25 de limbi vorbite și codul Morse. Totul rulează pe cal
 
 [Ghidul](guide.md) explică fiecare ecran.
 
+## Indicative și jurnal de stație
+
+Fiecare rând începe cu indicativul stației sau cu **Stația 1** cât timp aplicația nu l-a auzit. Când stația îl spune, se schimbă și rândurile ei anterioare.
+
+**Jurnal de stație** adună singur stațiile, cu ora și frecvența, și le păstrează până le ștergi. **Salvează jurnalul** creează un fișier pentru Excel.
+
 ## Cum funcționează
 
 ![Cum funcționează: Radioul tău → Microfon / Placă de sunet → Găsește transmisia → Morse sau voce? → Citește literele / Scrie cuvintele, Traduce în limba ta → Ecranul tău](images/how-it-works.svg)

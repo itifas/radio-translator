@@ -22,6 +22,12 @@ Entende 25 línguas faladas e código Morse. Tudo funciona no seu computador: se
 
 O [guia](guide.md) explica cada ecrã.
 
+## Indicativos e livro de registo
+
+Cada linha começa com o indicativo da estação, ou com **Estação 1** enquanto a aplicação não o ouviu. Quando a estação o diz, mudam também as suas linhas anteriores.
+
+O **Livro de registo** junta as estações sozinho, com hora e frequência, e guarda-as até as apagar. **Guardar livro** cria um ficheiro para Excel.
+
 ## Como funciona
 
 ![Como funciona: O seu rádio → Microfone / Placa de som → Encontrar a transmissão → Morse ou voz? → Ler as letras / Escrever as palavras, Traduzir para a sua língua → O seu ecrã](images/how-it-works.svg)

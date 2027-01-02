@@ -22,6 +22,12 @@ Rakendus mõistab 25 kõneldavat keelt ja morsekoodi. Kõik töötab sinu arvuti
 
 [Juhend](guide.md) selgitab iga vaadet.
 
+## Kutsungid ja logiraamat
+
+Iga rida algab jaama kutsungiga või tekstiga **Jaam 1**, kuni rakendus pole kutsungit kuulnud. Kui jaam selle ütleb, muutuvad ka tema varasemad read.
+
+**Logiraamat** kogub jaamad ise, koos aja ja sagedusega, ja hoiab neid, kuni need kustutad. **Salvesta logiraamat** loob faili Exceli jaoks.
+
 ## Kuidas see töötab
 
 ![Kuidas see töötab: Sinu raadio → Mikrofon / Helikaart → Saate leidmine → Morse või hääl? → Tähtede lugemine / Sõnade kirjutamine, Tõlkimine sinu keelde → Sinu ekraan](images/how-it-works.svg)

@@ -22,6 +22,12 @@ Programėlė supranta 25 šnekamąsias kalbas ir Morzės abėcėlę. Viskas veik
 
 [Vadovas](guide.md) paaiškina kiekvieną langą.
 
+## Šaukiniai ir stočių žurnalas
+
+Kiekviena eilutė prasideda stoties šaukiniu arba **Stotis 1**, kol programa jo neišgirdo. Kai stotis jį pasako, pasikeičia ir ankstesnės jos eilutės.
+
+**Stočių žurnalas** pats renka stotis, su laiku ir dažniu, ir saugo jas, kol jų neištrinsite. **Įrašyti žurnalą** sukuria failą programai „Excel“.
+
 ## Kaip tai veikia
 
 ![Kaip tai veikia: Tavo radijas → Mikrofonas / Garso plokštė → Rasti siuntimą → Morzė ar balsas? → Perskaityti raides / Užrašyti žodžius, Išversti į tavo kalbą → Tavo ekranas](images/how-it-works.svg)

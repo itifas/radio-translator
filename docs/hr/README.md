@@ -22,6 +22,12 @@ Aplikacija razumije 25 govornih jezika i Morseov kod. Sve radi na vašem računa
 
 [Vodič](guide.md) objašnjava svaki zaslon.
 
+## Pozivne oznake i dnevnik postaja
+
+Svaki redak počinje pozivnom oznakom postaje ili s **Postaja 1** dok je aplikacija ne čuje. Kad je postaja kaže, mijenjaju se i njezini raniji retci.
+
+**Dnevnik postaja** sam skuplja postaje, s vremenom i frekvencijom, i čuva ih dok ih ne izbrišete. **Spremi dnevnik** stvara datoteku za Excel.
+
 ## Kako radi
 
 ![Kako radi: Vaš radio → Mikrofon / Zvučna kartica → Pronalaženje odašiljanja → Morse ili glas? → Čitanje slova / Zapisivanje riječi, Prijevod na vaš jezik → Vaš zaslon](images/how-it-works.svg)
